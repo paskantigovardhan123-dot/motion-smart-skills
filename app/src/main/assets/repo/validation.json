@@ -6,7 +6,7 @@
       "folder": "html-to-video-engine",
       "name": "html-to-video-engine",
       "pass": true,
-      "lines": 60,
+      "lines": 61,
       "descLen": 185,
       "errors": []
     },
@@ -38,7 +38,7 @@
       "folder": "motion-qa-and-sound-master",
       "name": "motion-qa-and-sound-master",
       "pass": true,
-      "lines": 63,
+      "lines": 64,
       "descLen": 186,
       "errors": []
     },

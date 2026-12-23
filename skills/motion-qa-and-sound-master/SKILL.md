@@ -32,20 +32,21 @@ Never trust a QA script that only prints `PASS` on happy paths. Intentionally in
 
 ## 3. Contact-Sheet Visual Audit (Gate 4)
 
-Run `scripts/preview-sheet.mjs` (6×3 timestamped grid) *before* spending Iris Xe render time on 1080×1920 HD:
-- Check frame `0.00 s` (fonts loaded, no blank screen).
-- Check every beat seam (no stuck old caption overlapping new title).
-- Check top 14% / bottom 22% / side 8% safe zones.
+Run `scripts/preview-sheet.mjs` or `scripts/render-reel.mjs --sheet <out.png>` (6×3 timestamped grid) *before* shipping and visually inspect every tile:
+- Check frame `0.00 s` (zero fade-in delay, fonts loaded, hook immediately readable).
+- Check every ~2.5 s beat seam (character/prop or graphic shifts; no stuck old caption overlapping new title).
+- Check top 14% / bottom 22% / side 8% safe zones (captions large enough for mobile legibility).
+- Check **Telugu / Indic shaping:** Render via Chromium or FFmpeg **`libass` (HarfBuzz)** with full `NotoSansTelugu.ttf` (never Latin-only subsets or `drawtext`). Avoid emoji inside ASS Telugu styles where they render as blank boxes.
 - Check lighting consistency (shadow side away from motivating light; contact pools intact).
 
 ## 4. Audio Mastering Spec (Voice-First)
 
-Full FFmpeg commands live in `references/audio-lufs-spec.md`. Hard targets:
+Full FFmpeg commands live in `references/audio-lufs-spec.md`; automated synthesis + mastering runs via `scripts/build-voice-edge.py` (`edge-tts` → silence trim → two-pass `loudnorm`). Hard targets:
 - **Integrated Loudness:** **`-14.0 LUFS`** (±0.5 LU)
-- **True Peak Ceiling:** **`< -1.0 dBTP`**
+- **True Peak Ceiling:** **`< -1.0 dBTP`** (script targets `-1.2 dBTP`)
 - **Loudness Range (LRA):** **`1.8–3.5 LU`** (consistent mobile Shorts clarity)
 - **Music / SFX Separation:** **`15–19 LU` below voice** (duck music smoothly during speech)
-- **Phrase Edge Hygiene:** Trim silence from **audio energy floor**, *not* raw TTS timestamps alone—add 40–60 ms pre-roll so initial consonants (`p`, `t`, `k`, `s`) never clip.
+- **Phrase Edge Hygiene:** Trim silence from **audio energy floor** (`-42 dB`), *not* raw TTS timestamps alone—add 40–60 ms pre-roll so initial consonants (`p`, `t`, `k`, `s`) never clip.
 - **Stem Discipline:** Keep clean **voice stem** separate from **SFX** and **music** stems through mixing.
 
 ## 5. Adversarial Final Review & Shipping Report

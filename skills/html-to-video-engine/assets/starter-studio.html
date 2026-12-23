@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Motion Smart Skills — Deterministic 9:16 Starter Studio</title>
   <style>
+    @font-face {
+      font-family: "Noto Sans Telugu";
+      src: url("./fonts/NotoSansTelugu.ttf") format("truetype");
+      font-weight: 100 900;
+      font-display: block;
+    }
     :root {
       --bg: #0b0f19;
       --panel: #111827;
@@ -17,7 +23,7 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: Inter, system-ui, -apple-system, sans-serif;
+      font-family: "Noto Sans Telugu", Inter, system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
@@ -25,128 +31,61 @@
       grid-template-columns: 1fr 380px;
       overflow: hidden;
     }
-    body.render-mode {
-      display: block;
-      background: #000;
-      overflow: hidden;
-    }
-    body.render-mode .hud,
-    body.render-mode .sidebar { display: none !important; }
+    body.render-mode { display: block; background: #000; overflow: hidden; }
+    body.render-mode .hud, body.render-mode .sidebar { display: none !important; }
     body.render-mode .stage-wrap { padding: 0; }
-    body.render-mode #viewport-fit { transform: none !important; box-shadow: none !important; }
+    body.render-mode #viewport-fit { transform: none !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; }
 
     .stage-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      gap: 12px;
-      height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 16px; gap: 12px; height: 100vh;
       background: radial-gradient(circle at 50% 35%, #162038 0%, #0b0f19 72%);
     }
     #viewport-fit {
       transform-origin: center center;
-      border-radius: 16px;
-      overflow: hidden;
+      border-radius: 16px; overflow: hidden;
       box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
       border: 1px solid #263249;
     }
-    #composition {
-      position: relative;
-      width: 1080px;
-      height: 1920px;
-      background: #0b0f19;
-      overflow: hidden;
-    }
-    #stage-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-    .safe-overlay {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      display: none;
-    }
+    #composition { position: relative; width: 1080px; height: 1920px; background: #0b0f19; overflow: hidden; }
+    #stage-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+    .safe-overlay { position: absolute; inset: 0; pointer-events: none; display: none; }
     .safe-overlay.visible { display: block; }
-    .safe-top {
-      position: absolute; top: 0; left: 0; right: 0; height: 14%;
-      background: rgba(244, 63, 94, 0.14);
-      border-bottom: 3px dashed rgba(244, 63, 94, 0.8);
-    }
-    .safe-bottom {
-      position: absolute; bottom: 0; left: 0; right: 0; height: 22%;
-      background: rgba(244, 63, 94, 0.14);
-      border-top: 3px dashed rgba(244, 63, 94, 0.8);
-    }
-    .safe-left {
-      position: absolute; top: 14%; bottom: 22%; left: 0; width: 8%;
-      background: rgba(250, 204, 21, 0.10);
-      border-right: 3px dashed rgba(250, 204, 21, 0.7);
-    }
-    .safe-right {
-      position: absolute; top: 14%; bottom: 22%; right: 0; width: 8%;
-      background: rgba(250, 204, 21, 0.10);
-      border-left: 3px dashed rgba(250, 204, 21, 0.7);
-    }
-    .safe-tag {
-      position: absolute; font: 700 28px/1 monospace; color: #fecdd3;
-      padding: 12px 18px;
-    }
+    .safe-top { position: absolute; top: 0; left: 0; right: 0; height: 14%; background: rgba(244,63,94,0.14); border-bottom: 3px dashed rgba(244,63,94,0.85); }
+    .safe-bottom { position: absolute; bottom: 0; left: 0; right: 0; height: 22%; background: rgba(244,63,94,0.14); border-top: 3px dashed rgba(244,63,94,0.85); }
+    .safe-left { position: absolute; top: 14%; bottom: 22%; left: 0; width: 8%; background: rgba(250,204,21,0.10); border-right: 3px dashed rgba(250,204,21,0.75); }
+    .safe-right { position: absolute; top: 14%; bottom: 22%; right: 0; width: 8%; background: rgba(250,204,21,0.10); border-left: 3px dashed rgba(250,204,21,0.75); }
+    .safe-tag { position: absolute; font: 700 28px/1 monospace; color: #fecdd3; padding: 14px 20px; }
 
     .hud {
       display: flex; align-items: center; gap: 10px;
-      background: rgba(17, 24, 39, 0.92);
-      border: 1px solid var(--border);
-      padding: 8px 14px; border-radius: 12px;
-      width: min(760px, 95%);
+      background: rgba(17, 24, 39, 0.92); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 12px; width: min(760px, 95%);
     }
     .hud input[type="range"] { flex: 1; accent-color: var(--cyan); }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
 
     .sidebar {
-      background: var(--panel);
-      border-left: 1px solid var(--border);
-      padding: 16px;
-      overflow-y: auto;
-      height: 100vh;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+      background: var(--panel); border-left: 1px solid var(--border);
+      padding: 16px; overflow-y: auto; height: 100vh;
+      display: flex; flex-direction: column; gap: 14px;
     }
-    h2 { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cyan); }
-    .card {
-      background: #0d1322;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    h2 { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cyan); }
+    .card { background: #0d1322; border: 1px solid var(--border); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
     .btn-row { display: flex; flex-wrap: wrap; gap: 6px; }
     button, .file-btn {
-      background: #1f2937;
-      color: var(--text);
-      border: 1px solid #374151;
-      border-radius: 8px;
-      padding: 7px 11px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
+      background: #1f2937; color: var(--text); border: 1px solid #374151;
+      border-radius: 8px; padding: 7px 11px; font-size: 12px; font-weight: 600; cursor: pointer;
     }
     button:hover, .file-btn:hover { border-color: var(--cyan); }
     button.primary { background: #0284c7; border-color: #38bdf8; }
     button.gold { background: #a16207; border-color: var(--gold); color: #fef9c3; }
     button.active { outline: 2px solid var(--cyan); }
     textarea {
-      width: 100%; min-height: 120px; background: #070b14; color: var(--text);
+      width: 100%; min-height: 112px; background: #070b14; color: var(--text);
       border: 1px solid #334155; border-radius: 8px; padding: 8px;
-      font: 12px/1.45 ui-monospace, monospace; resize: vertical;
+      font: 12px/1.45 "Noto Sans Telugu", ui-monospace, monospace; resize: vertical;
     }
     .note { font-size: 11px; color: var(--muted); line-height: 1.4; }
     .warn { color: #fde68a; }
@@ -157,7 +96,7 @@
 <body>
   <main class="stage-wrap">
     <div id="viewport-fit">
-      <div id="composition" data-width="1080" data-height="1920" data-fps="30" data-duration="12">
+      <div id="composition" data-width="1080" data-height="1920" data-fps="30" data-duration="30">
         <canvas id="stage-canvas" width="1080" height="1920"></canvas>
         <div id="safe-overlay" class="safe-overlay">
           <div class="safe-top"><span class="safe-tag">TOP 14% UNSAFE</span></div>
@@ -170,8 +109,8 @@
 
     <div class="hud">
       <button id="play-btn" class="primary">Play</button>
-      <input id="scrubber" type="range" min="0" max="12" step="0.01" value="0" aria-label="Timeline scrubber" />
-      <span id="time-readout" class="mono">0.00s / 12.00s</span>
+      <input id="scrubber" type="range" min="0" max="30" step="0.01" value="0" aria-label="Timeline scrubber" />
+      <span id="time-readout" class="mono">0.00s / 30.00s</span>
       <button id="sfx-toggle">SFX: ON</button>
     </div>
   </main>
@@ -190,10 +129,12 @@
     <div class="card">
       <h2>Live Script / Caption Editor</h2>
       <p class="note">Format: <code>start-end | text | accentWord</code></p>
-      <textarea id="script-editor">0-3 | Stop building flat videos | flat
-3-6 | Every frame obeys seekTo(t) | seekTo(t)
-6-9 | One light source grounds it | light
-9-12 | Ship deterministic 9:16 MP4s | 9:16</textarea>
+      <textarea id="script-editor">0-5 | Real-time timers break sync | sync
+5-10 | Every 2.5s shifts camera & prop | camera
+10-15 | Expressive host grounds the shot | host
+15-20 | Cutaway shows seekTo(t) clock | seekTo(t)
+20-25 | Dark science zoom reveals spring | spring
+25-30 | Verified -14 LUFS ready to ship | -14 LUFS</textarea>
       <div class="btn-row">
         <button id="apply-script">Apply Captions</button>
         <button id="export-srt">Export .SRT</button>
@@ -202,7 +143,7 @@
 
     <div class="card">
       <h2>Voiceover &amp; Audio Routing</h2>
-      <p class="note warn">Browser SpeechSynthesis is preview-only. For final MP4 renders, upload an edge-tts / kokoro-onnx MP3 or WAV routed via MediaStreamAudioDestinationNode.</p>
+      <p class="note warn">Browser SpeechSynthesis is preview-only. For real MP4 renders, run <code>scripts/build-voice-edge.py</code> with <code>edge-tts</code> (<code>te-IN-MohanNeural</code> or English).</p>
       <div class="btn-row">
         <label class="file-btn">Upload VO MP3/WAV<input id="vo-upload" type="file" accept="audio/*" /></label>
         <button id="preview-tts">TTS Preview</button>
@@ -216,7 +157,7 @@
         <button id="contact-sheet-btn" class="gold">Download 6×3 Sheet</button>
         <button id="record-btn" class="primary">Export WebM/MP4</button>
       </div>
-      <p id="export-status" class="note">Tip: append <code>?render=1</code> for headless Playwright capture.</p>
+      <p id="export-status" class="note">Append <code>?render=1</code> for deterministic headless capture.</p>
     </div>
   </aside>
 
@@ -228,18 +169,16 @@
     const comp = document.getElementById("composition");
     const viewportFit = document.getElementById("viewport-fit");
     const canvas = document.getElementById("stage-canvas");
+
     function detectWebGLFallback() {
       try {
         const probe = document.createElement("canvas");
-        const gl = probe.getContext("webgl2") || probe.getContext("webgl");
-        return Boolean(gl);
-      } catch (_) {
-        return false;
-      }
+        return Boolean(probe.getContext("webgl2") || probe.getContext("webgl"));
+      } catch (_) { return false; }
     }
-    const HAS_WEBGL = detectWebGLFallback();
-    window.__rendererMode = HAS_WEBGL ? "canvas-2d-primary (webgl-available)" : "canvas-2d-fallback";
+    window.__rendererMode = detectWebGLFallback() ? "canvas-2d-primary (webgl-available)" : "canvas-2d-fallback";
     const ctx = canvas.getContext("2d");
+
     const safeOverlay = document.getElementById("safe-overlay");
     const scrubber = document.getElementById("scrubber");
     const timeReadout = document.getElementById("time-readout");
@@ -247,18 +186,21 @@
     const exportStatus = document.getElementById("export-status");
     let activeRecorder = null;
 
-    let DURATION = Number(comp.dataset.duration || 12);
+    let DURATION = Number(comp.dataset.duration || 30);
     let FPS = Number(comp.dataset.fps || 30);
     let width = 1080, height = 1920;
     let currentTime = 0, playing = false, rafId = null, lastPerf = 0;
     let sfxEnabled = true, lastBeatIdx = -1;
     let audioCtx = null, audioDest = null, voBuffer = null, voSource = null;
 
-    const scenes = [
-      { id: 0, label: "Hook", start: 0, end: 3, bgTop: "#0F172A", bgBot: "#1E1B4B", accent: "#FACC15" },
-      { id: 1, label: "Engine", start: 3, end: 6, bgTop: "#082F49", bgBot: "#0B0F19", accent: "#38BDF8" },
-      { id: 2, label: "Light", start: 6, end: 9, bgTop: "#1E1B4B", bgBot: "#0B0F19", accent: "#F59E0B" },
-      { id: 3, label: "Loop", start: 9, end: 12, bgTop: "#0B192C", bgBot: "#0F172A", accent: "#34D399" }
+    // 6 distinct scenes x 2.5s visual shifts = 12 dynamic beats across 30s
+    let scenes = [
+      { id: 0, label: "Hook", start: 0, end: 5, bgTop: "#131C31", bgBot: "#2E1065", accent: "#FACC15", prop: "clock", camera: "punch_in", expr: "shocked", badge: "SCENE 1 · HOOK" },
+      { id: 1, label: "Stakes", start: 5, end: 10, bgTop: "#3B0A1E", bgBot: "#0F172A", accent: "#FB7185", prop: "gauge", camera: "pan_left", expr: "worried", badge: "SCENE 2 · STAKES" },
+      { id: 2, label: "Character", start: 10, end: 15, bgTop: "#083344", bgBot: "#0B0F19", accent: "#38BDF8", prop: "mic", camera: "tilt_up", expr: "happy", badge: "SCENE 3 · METHOD" },
+      { id: 3, label: "Cutaway", start: 15, end: 20, bgTop: "#0C1F38", bgBot: "#070B14", accent: "#38BDF8", prop: "gears", camera: "dolly_in", expr: "curious", badge: "SCENE 4 · X-RAY" },
+      { id: 4, label: "Science", start: 20, end: 25, bgTop: "#05070F", bgBot: "#090D16", accent: "#A78BFA", prop: "spring", camera: "slow_orbit", expr: "focused", badge: "SCENE 5 · SCIENCE" },
+      { id: 5, label: "Proof", start: 25, end: 30, bgTop: "#064E3B", bgBot: "#0B0F19", accent: "#34D399", prop: "trophy", camera: "pull_back", expr: "excited", badge: "SCENE 6 · PROOF" }
     ];
 
     let captions = [];
@@ -266,27 +208,39 @@
       const raw = document.getElementById("script-editor").value.trim();
       captions = raw.split(/\n+/).map((line) => {
         const parts = line.split("|").map(s => s.trim());
-        const [sStr, eStr] = (parts[0] || "0-3").split("-");
-        return {
-          start: Number(sStr) || 0,
-          end: Number(eStr) || 3,
-          text: parts[1] || "",
-          accent: parts[2] || ""
-        };
+        const [sStr, eStr] = (parts[0] || "0-5").split("-");
+        return { start: Number(sStr) || 0, end: Number(eStr) || 5, text: parts[1] || "", accent: parts[2] || "" };
       });
     }
     parseCaptions();
+
+    // External API so scripts/render-reel.mjs can inject script.json timed directly to audio
+    window.loadProject = function(cfg) {
+      if (!cfg) return;
+      if (Number(cfg.duration) > 0) {
+        DURATION = Number(cfg.duration);
+        comp.dataset.duration = String(DURATION);
+        scrubber.max = String(DURATION);
+      }
+      if (Array.isArray(cfg.scenes) && cfg.scenes.length) scenes = cfg.scenes;
+      if (Array.isArray(cfg.captions) && cfg.captions.length) captions = cfg.captions;
+      rebuildSceneButtons();
+      window.seekTo(0);
+    };
 
     function seeded(n) {
       const x = Math.sin(n * 127.1 + 311.7) * 43758.5453123;
       return x - Math.floor(x);
     }
 
-    function springAt(t, omega = 22, zeta = 0.72) {
+    function springAt(t, omega = 20, zeta = 0.68) {
       if (t <= 0) return 0;
-      const wd = omega * Math.sqrt(Math.max(0.01, 1 - zeta * zeta));
-      const env = Math.exp(-zeta * omega * t);
-      return 1 - env * (Math.cos(wd * t) + ((zeta * omega) / wd) * Math.sin(wd * t));
+      if (zeta < 0.999) {
+        const wd = omega * Math.sqrt(1 - zeta * zeta);
+        const env = Math.exp(-zeta * omega * t);
+        return 1 - env * (Math.cos(wd * t) + ((zeta * omega) / wd) * Math.sin(wd * t));
+      }
+      return 1 - Math.exp(-omega * t) * (1 + omega * t);
     }
 
     function fitViewport() {
@@ -298,140 +252,429 @@
     }
     window.addEventListener("resize", fitViewport);
 
+    function roundRect(x, y, w, h, r) {
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(x, y, w, h, r);
+      else {
+        ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y);
+      }
+    }
+
+    function drawBackgroundByScene(scene, t, subPhase) {
+      const grad = ctx.createLinearGradient(0, 0, width, height);
+      grad.addColorStop(0, subPhase === 1 ? scene.bgBot : scene.bgTop);
+      grad.addColorStop(1, subPhase === 1 ? scene.bgTop : scene.bgBot);
+      ctx.fillStyle = grad;
+      ctx.fillRect(-120, -120, width + 240, height + 240);
+
+      // Unique subtle architectural pattern per scene so every scene feels distinct
+      ctx.save();
+      if (scene.prop === "gears" || scene.prop === "spring") {
+        // Drafting blueprint grid
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.11)";
+        ctx.lineWidth = 2;
+        const step = width / 12;
+        for (let x = 0; x <= width; x += step) {
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, height); ctx.stroke();
+        }
+        for (let y = 0; y <= height; y += step) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(width, y); ctx.stroke();
+        }
+      } else if (scene.prop === "gauge") {
+        // Diagonal warning stripes faintly behind stage
+        ctx.fillStyle = "rgba(251, 113, 133, 0.06)";
+        for (let i = -height; i < width + height; i += 140) {
+          ctx.beginPath();
+          ctx.moveTo(i, 0); ctx.lineTo(i + 48, 0);
+          ctx.lineTo(i - height * 0.4 + 48, height); ctx.lineTo(i - height * 0.4, height);
+          ctx.closePath(); ctx.fill();
+        }
+      } else if (scene.prop === "trophy") {
+        // Concentric radiant proof halos
+        for (let r = 1; r <= 4; r++) {
+          ctx.strokeStyle = `rgba(52, 211, 153, ${0.22 - r * 0.04})`;
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.arc(width * 0.5, height * 0.44, width * (0.14 * r) + Math.sin(t * 2 + r) * 14, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      } else {
+        // Warm studio horizon arc + floor deck
+        ctx.fillStyle = "rgba(255, 255, 255, 0.04)";
+        ctx.fillRect(0, height * 0.62, width, height * 0.45);
+        ctx.strokeStyle = scene.accent + "33";
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(0, height * 0.62); ctx.lineTo(width, height * 0.62); ctx.stroke();
+      }
+      ctx.restore();
+
+      // Motivating upper-left key light glow
+      const gx = width * (subPhase === 0 ? 0.24 : 0.72);
+      const key = ctx.createRadialGradient(gx, height * 0.19, 10, gx, height * 0.19, width * 0.85);
+      key.addColorStop(0, scene.accent + "40");
+      key.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = key;
+      ctx.fillRect(0, 0, width, height);
+
+      // Seeded dust motes (capped at 45 for Intel Iris Xe)
+      for (let i = 0; i < 42; i++) {
+        const px = seeded(i * 3 + 1 + scene.id) * width;
+        const py = ((seeded(i * 3 + 2) * height) - t * (30 + seeded(i) * 42) + height * 6) % height;
+        const r = 2 + seeded(i * 5) * 4.5;
+        ctx.fillStyle = i % 4 === 0 ? scene.accent + "88" : "rgba(255,255,255,0.20)";
+        ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    function drawProp(scene, t, localT, px, py, scale) {
+      ctx.save();
+      ctx.translate(px, py);
+      const pop = springAt(localT, 18, 0.62);
+      ctx.scale(scale * (0.7 + 0.3 * pop), scale * (0.7 + 0.3 * pop));
+
+      if (scene.prop === "clock") {
+        // Giant spinning clock prop
+        ctx.fillStyle = "#1E293B"; ctx.strokeStyle = scene.accent; ctx.lineWidth = 10;
+        ctx.beginPath(); ctx.arc(0, 0, 120, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        for (let i = 0; i < 12; i++) {
+          const a = (i / 12) * Math.PI * 2;
+          ctx.fillStyle = i % 3 === 0 ? scene.accent : "#94A3B8";
+          ctx.beginPath(); ctx.arc(Math.cos(a) * 94, Math.sin(a) * 94, i % 3 === 0 ? 7 : 4, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = 10; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(t * 4.5) * 78, Math.sin(t * 4.5) * 78); ctx.stroke();
+        ctx.strokeStyle = scene.accent; ctx.lineWidth = 7;
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(t * 1.1) * 52, Math.sin(t * 1.1) * 52); ctx.stroke();
+      } else if (scene.prop === "gauge") {
+        // Warning meter / thermometer gauge
+        ctx.fillStyle = "#111827"; ctx.strokeStyle = "#475569"; ctx.lineWidth = 8;
+        roundRect(-120, -45, 240, 90, 45); ctx.fill(); ctx.stroke();
+        const fill = 0.25 + 0.65 * Math.abs(Math.sin(t * 1.9));
+        ctx.fillStyle = fill > 0.7 ? "#F43F5E" : "#FACC15";
+        roundRect(-108, -33, 216 * fill, 66, 33); ctx.fill();
+        ctx.fillStyle = "#FFF"; ctx.font = "800 32px monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText(Math.round(fill * 100) + "% DRIFT", 0, 2);
+      } else if (scene.prop === "mic") {
+        // Broadcast mic / sound wave prop
+        ctx.fillStyle = "#1E293B"; ctx.strokeStyle = scene.accent; ctx.lineWidth = 8;
+        roundRect(-42, -96, 84, 130, 42); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#334155"; ctx.fillRect(-10, 34, 20, 62);
+        roundRect(-55, 92, 110, 18, 9); ctx.fill();
+        for (let b = -3; b <= 3; b++) {
+          const bh = 22 + Math.abs(Math.sin(t * 8 + b * 0.9)) * 58;
+          ctx.fillStyle = scene.accent;
+          roundRect(b * 26 - 6 + (b < 0 ? -70 : b > 0 ? 70 : 0), -30 - bh / 2, 12, bh, 6);
+          if (b !== 0) ctx.fill();
+        }
+      } else if (scene.prop === "gears") {
+        // Dual interlocking cutaway gears
+        [[-52, -24, 62, 1], [58, 42, 48, -1.25]].forEach(([gx, gy, gr, dir]) => {
+          ctx.save(); ctx.translate(gx, gy); ctx.rotate(t * 1.8 * dir);
+          ctx.fillStyle = dir > 0 ? "#0284C7" : "#FACC15";
+          for (let k = 0; k < 8; k++) {
+            ctx.rotate(Math.PI / 4);
+            ctx.fillRect(-12, -gr - 14, 24, 26);
+          }
+          ctx.beginPath(); ctx.arc(0, 0, gr, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#0B0F19"; ctx.beginPath(); ctx.arc(0, 0, gr * 0.42, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        });
+      } else if (scene.prop === "spring") {
+        // Animated closed-form spring curve card
+        ctx.fillStyle = "#0B1120"; ctx.strokeStyle = scene.accent; ctx.lineWidth = 6;
+        roundRect(-140, -100, 280, 200, 24); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = "#38BDF8"; ctx.lineWidth = 8; ctx.beginPath();
+        for (let i = 0; i <= 40; i++) {
+          const u = i / 40;
+          const v = springAt(u * 1.3, 18, 0.48);
+          const x = -112 + u * 224, y = 62 - v * 110;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        const dotU = (localT % 1.4) / 1.4;
+        const dotV = springAt(dotU * 1.3, 18, 0.48);
+        ctx.fillStyle = "#FACC15";
+        ctx.beginPath(); ctx.arc(-112 + dotU * 224, 62 - dotV * 110, 12, 0, Math.PI * 2); ctx.fill();
+      } else if (scene.prop === "lightning") {
+        // Superheated lightning bolt + glow halo
+        ctx.fillStyle = "rgba(250, 204, 21, 0.18)";
+        ctx.beginPath(); ctx.arc(0, 0, 128 + Math.sin(t * 9) * 14, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#FACC15"; ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = 8; ctx.lineJoin = "round";
+        ctx.beginPath();
+        ctx.moveTo(22, -130); ctx.lineTo(-48, 8); ctx.lineTo(6, 8);
+        ctx.lineTo(-28, 130); ctx.lineTo(62, -18); ctx.lineTo(8, -18);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+      } else if (scene.prop === "sun") {
+        // Sun comparison disk + rays
+        ctx.save(); ctx.rotate(t * 0.45);
+        ctx.strokeStyle = "#FB923C"; ctx.lineWidth = 10; ctx.lineCap = "round";
+        for (let i = 0; i < 12; i++) {
+          const a = (i / 12) * Math.PI * 2;
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(a) * 102, Math.sin(a) * 102);
+          ctx.lineTo(Math.cos(a) * 134, Math.sin(a) * 134);
+          ctx.stroke();
+        }
+        ctx.restore();
+        const sg = ctx.createRadialGradient(-20, -20, 12, 0, 0, 92);
+        sg.addColorStop(0, "#FEF08A"); sg.addColorStop(0.65, "#F97316"); sg.addColorStop(1, "#EA580C");
+        ctx.fillStyle = sg;
+        ctx.beginPath(); ctx.arc(0, 0, 88, 0, Math.PI * 2); ctx.fill();
+      } else if (scene.prop === "chart") {
+        // 5x comparative temperature bar card (Sun vs Lightning)
+        ctx.fillStyle = "#0F172A"; ctx.strokeStyle = scene.accent; ctx.lineWidth = 6;
+        roundRect(-140, -110, 280, 220, 24); ctx.fill(); ctx.stroke();
+        const sunH = 32, boltH = 148 * Math.min(1, springAt(localT * 1.1, 14, 0.72));
+        ctx.fillStyle = "#FB923C"; roundRect(-88, 66 - sunH, 68, sunH, 10); ctx.fill();
+        ctx.fillStyle = "#FACC15"; roundRect(20, 66 - boltH, 68, boltH, 10); ctx.fill();
+        ctx.fillStyle = "#E2E8F0"; ctx.font = "800 22px monospace"; ctx.textAlign = "center";
+        ctx.fillText("1x", -54, 90); ctx.fillText("5x", 54, 90);
+      } else if (scene.prop === "shield") {
+        // Verified science source badge
+        ctx.fillStyle = "#064E3B"; ctx.strokeStyle = "#34D399"; ctx.lineWidth = 9;
+        ctx.beginPath();
+        ctx.moveTo(0, -118); ctx.lineTo(98, -78); ctx.lineTo(84, 34); ctx.lineTo(0, 118);
+        ctx.lineTo(-84, 34); ctx.lineTo(-98, -78); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = "#FACC15"; ctx.lineWidth = 12; ctx.lineCap = "round"; ctx.lineJoin = "round";
+        ctx.beginPath(); ctx.moveTo(-36, 4); ctx.lineTo(-6, 36); ctx.lineTo(44, -28); ctx.stroke();
+      } else {
+        // Verified proof monolith / badge
+        ctx.fillStyle = "#064E3B"; ctx.strokeStyle = "#34D399"; ctx.lineWidth = 9;
+        roundRect(-130, -110, 260, 220, 32); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = "#FACC15"; ctx.lineWidth = 14; ctx.lineCap = "round"; ctx.lineJoin = "round";
+        ctx.beginPath(); ctx.moveTo(-48, 0); ctx.lineTo(-10, 40); ctx.lineTo(58, -42); ctx.stroke();
+        ctx.fillStyle = "#FFFFFF"; ctx.font = "900 30px monospace"; ctx.textAlign = "center";
+        ctx.fillText("-14 LUFS", 0, 82);
+      }
+      ctx.restore();
+    }
+
+    // Articulated flat-paint locked-3d character with face, arms, legs, and expressions
+    function drawCharacter(cx, floorY, t, localT, scene, subPhase) {
+      const bounce = Math.abs(Math.sin(t * 3.1)) * (scene.expr === "excited" ? 26 : 10);
+      const enter = springAt(localT, 16, 0.65);
+      const lean = subPhase === 0 ? -0.05 : 0.05;
+      const bodyY = floorY - 210 - bounce + (1 - enter) * 60;
+
+      // Grounded violet contact shadow pool (never muddy black)
+      const shadowScale = 1 - bounce / 160;
+      const sg = ctx.createRadialGradient(cx, floorY + 8, 12, cx, floorY + 8, 150 * shadowScale);
+      sg.addColorStop(0, "rgba(46, 26, 91, 0.72)");
+      sg.addColorStop(1, "rgba(46, 26, 91, 0)");
+      ctx.save(); ctx.translate(cx, floorY + 8); ctx.scale(1, 0.24);
+      ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(0, 0, 150 * shadowScale, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+
+      ctx.save();
+      ctx.translate(cx, bodyY);
+      ctx.rotate(lean);
+
+      // Legs + grounded shoes (subtle walking/bouncing cadence)
+      const stride = Math.sin(t * 3.4) * (scene.expr === "worried" ? 22 : 12);
+      ctx.strokeStyle = "#1E293B"; ctx.lineWidth = 34; ctx.lineCap = "round";
+      // Left leg
+      ctx.beginPath(); ctx.moveTo(-36, 92); ctx.lineTo(-42 - stride * 0.4, 186); ctx.stroke();
+      // Right leg
+      ctx.beginPath(); ctx.moveTo(36, 92); ctx.lineTo(42 + stride * 0.4, 186); ctx.stroke();
+      // Shoes
+      ctx.fillStyle = scene.accent;
+      roundRect(-78 - stride * 0.4, 174, 68, 32, 16); ctx.fill();
+      roundRect(14 + stride * 0.4, 174, 68, 32, 16); ctx.fill();
+
+      // Arms (expressive pose per scene expression)
+      const leftArmAngle = scene.expr === "excited" ? -2.2 + Math.sin(t * 7) * 0.3
+        : scene.expr === "shocked" ? -2.4 : -0.6 + Math.sin(t * 2.5) * 0.18;
+      const rightArmAngle = scene.expr === "excited" ? -0.9 + Math.cos(t * 7) * 0.3
+        : scene.expr === "curious" || scene.expr === "focused" ? -0.35 + Math.sin(t * 3) * 0.12
+        : 0.45 + Math.cos(t * 2.5) * 0.15;
+
+      function drawArm(ox, oy, ang, flip) {
+        ctx.save(); ctx.translate(ox, oy); ctx.rotate(ang);
+        ctx.strokeStyle = "#38BDF8"; ctx.lineWidth = 28; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(flip * 94, 48); ctx.stroke();
+        ctx.fillStyle = "#FDE68A";
+        ctx.beginPath(); ctx.arc(flip * 102, 52, 22, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+      drawArm(-76, -12, leftArmAngle, -1);
+      drawArm(76, -12, rightArmAngle, 1);
+
+      // Tapered torso capsule
+      ctx.fillStyle = "#1E293B";
+      roundRect(-84, -36, 168, 152, 64); ctx.fill();
+      // Torso jacket stripe
+      ctx.fillStyle = scene.accent;
+      roundRect(-14, -22, 28, 120, 14); ctx.fill();
+
+      // Non-circular bean head (35–46% total character height)
+      const headBob = Math.sin(t * 3.1 - 0.5) * 6;
+      ctx.save();
+      ctx.translate(0, -148 + headBob);
+      ctx.fillStyle = "#38BDF8";
+      roundRect(-108, -118, 216, 210, 90); ctx.fill();
+      // Dynamic shadow side opposite key light
+      ctx.fillStyle = "rgba(46, 26, 91, 0.34)";
+      roundRect(4, -114, 100, 200, 74); ctx.fill();
+      // Crisp backlit rim crescent
+      ctx.strokeStyle = scene.accent; ctx.lineWidth = 7;
+      ctx.beginPath(); ctx.arc(-4, -12, 106, Math.PI * 0.85, Math.PI * 1.48); ctx.stroke();
+
+      // Eyes (blink + look direction toward prop)
+      const lookX = subPhase === 0 ? 8 : -8;
+      const blink = (t % 3.4) > 3.28 ? 0.16 : 1;
+      ctx.fillStyle = "#FFFFFF";
+      ctx.beginPath(); ctx.ellipse(-38, -20, 22, 26 * blink, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(38, -20, 22, 26 * blink, 0, 0, Math.PI * 2); ctx.fill();
+      if (blink > 0.3) {
+        ctx.fillStyle = "#0B0F19";
+        ctx.beginPath(); ctx.arc(-38 + lookX, -18, 10, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(38 + lookX, -18, 10, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Eyebrows driven by scene expression
+      ctx.strokeStyle = "#0B0F19"; ctx.lineWidth = 10; ctx.lineCap = "round";
+      const browLift = scene.expr === "shocked" || scene.expr === "excited" ? -16 : scene.expr === "worried" ? -6 : 0;
+      const browTilt = scene.expr === "worried" ? 12 : scene.expr === "focused" ? -10 : 0;
+      ctx.beginPath(); ctx.moveTo(-60, -56 + browLift - browTilt * 0.5); ctx.lineTo(-18, -56 + browLift + browTilt * 0.5); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(18, -56 + browLift + browTilt * 0.5); ctx.lineTo(60, -56 + browLift - browTilt * 0.5); ctx.stroke();
+
+      // Mouth expressions
+      ctx.strokeStyle = "#0B0F19"; ctx.fillStyle = "#0B0F19"; ctx.lineWidth = 9;
+      if (scene.expr === "shocked") {
+        ctx.beginPath(); ctx.ellipse(0, 38, 18, 24, 0, 0, Math.PI * 2); ctx.fill();
+      } else if (scene.expr === "happy" || scene.expr === "excited") {
+        ctx.beginPath(); ctx.arc(0, 26, 30, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+      } else if (scene.expr === "worried") {
+        ctx.beginPath(); ctx.arc(0, 56, 26, 1.15 * Math.PI, 1.85 * Math.PI); ctx.stroke();
+      } else if (scene.expr === "curious") {
+        ctx.beginPath(); ctx.moveTo(-22, 40); ctx.quadraticCurveTo(0, 28, 24, 38); ctx.stroke();
+      } else {
+        ctx.beginPath(); ctx.moveTo(-24, 40); ctx.lineTo(24, 40); ctx.stroke();
+      }
+
+      // Rosy cheeks for appeal
+      ctx.fillStyle = "rgba(251, 113, 133, 0.35)";
+      ctx.beginPath(); ctx.ellipse(-64, 14, 16, 10, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(64, 14, 16, 10, 0, 0, Math.PI * 2); ctx.fill();
+
+      ctx.restore();
+      ctx.restore();
+    }
+
+    function wrapTextLines(text, maxWidth) {
+      const words = text.split(/\s+/).filter(Boolean);
+      const lines = [];
+      let cur = "";
+      for (const w of words) {
+        const test = cur ? cur + " " + w : w;
+        if (ctx.measureText(test).width > maxWidth && cur) {
+          lines.push(cur);
+          cur = w;
+        } else cur = test;
+      }
+      if (cur) lines.push(cur);
+      return lines;
+    }
+
     function drawFrame(t) {
-      const clamped = Math.max(0, Math.min(DURATION, t));
+      const clamped = Math.max(0, Math.min(DURATION, Number(t) || 0));
       const scene = scenes.find(s => clamped >= s.start && clamped < s.end) || scenes[scenes.length - 1];
       const localT = Math.max(0, clamped - scene.start);
-      const pop = springAt(localT, 18, 0.62);
+      const sceneDur = Math.max(0.5, scene.end - scene.start);
+      // Visual change every ~2.5s inside each scene (subPhase flips halfway!)
+      const subPhase = localT >= Math.min(2.5, sceneDur * 0.5) ? 1 : 0;
 
-      // Layer 1: Background with motivating upper-left key glow
-      const grad = ctx.createLinearGradient(0, 0, width, height);
-      grad.addColorStop(0, scene.bgTop);
-      grad.addColorStop(1, scene.bgBot);
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, width, height);
+      // Per-scene camera transform
+      let camZoom = 1, camX = 0, camY = 0;
+      const p = localT / sceneDur;
+      if (scene.camera === "punch_in") camZoom = 1 + 0.08 * springAt(localT, 14, 0.8);
+      else if (scene.camera === "pan_left") camX = -32 + p * 64;
+      else if (scene.camera === "tilt_up") camY = 26 - p * 52;
+      else if (scene.camera === "dolly_in") camZoom = 0.96 + p * 0.10;
+      else if (scene.camera === "slow_orbit") { camX = Math.sin(p * Math.PI * 2) * 24; camZoom = 1.03; }
+      else camZoom = 1.06 - p * 0.06;
 
-      const keyGlow = ctx.createRadialGradient(width * 0.24, height * 0.18, 10, width * 0.24, height * 0.18, width * 0.9);
-      keyGlow.addColorStop(0, "rgba(250, 204, 21, 0.24)");
-      keyGlow.addColorStop(1, "rgba(250, 204, 21, 0)");
-      ctx.fillStyle = keyGlow;
-      ctx.fillRect(0, 0, width, height);
+      ctx.save();
+      ctx.translate(width / 2 + camX, height / 2 + camY);
+      ctx.scale(camZoom, camZoom);
+      ctx.translate(-width / 2, -height / 2);
 
-      // Seeded ambient particles (capped at 45 for Iris Xe)
-      for (let i = 0; i < 45; i++) {
-        const px = seeded(i * 3 + 1) * width;
-        const baseY = seeded(i * 3 + 2) * height;
-        const py = (baseY - clamped * (24 + seeded(i) * 40) + height * 4) % height;
-        const r = 2 + seeded(i * 7) * 5;
-        ctx.fillStyle = i % 5 === 0 ? "rgba(250, 204, 21, 0.55)" : "rgba(56, 189, 248, 0.32)";
-        ctx.beginPath();
-        ctx.arc(px, py, r, 0, Math.PI * 2);
-        ctx.fill();
+      drawBackgroundByScene(scene, clamped, subPhase);
+
+      // Opposite placement flip on subPhase every ~2.5s for lively retention pacing
+      const charX = subPhase === 0 ? width * 0.34 : width * 0.66;
+      const propX = subPhase === 0 ? width * 0.72 : width * 0.28;
+      const floorY = height * 0.61;
+      drawProp(scene, clamped, localT, propX, height * 0.39, width / 1080);
+      drawCharacter(charX, floorY, clamped, localT, scene, subPhase);
+      ctx.restore();
+
+      // Top safe beat badge (strictly below 14% top safe line = y > 15.5%)
+      const cx = width * 0.5;
+      const badgeText = scene.badge || `SCENE ${scene.id + 1}`;
+      ctx.font = `800 ${Math.round(width * 0.029)}px "Noto Sans Telugu", Inter, sans-serif`;
+      const badgeW = Math.min(width * 0.80, Math.max(width * 0.44, ctx.measureText(badgeText).width + width * 0.08));
+      const badgeH = height * 0.036;
+      ctx.fillStyle = "rgba(11, 15, 25, 0.84)";
+      roundRect(cx - badgeW / 2, height * 0.155, badgeW, badgeH, badgeH / 2); ctx.fill();
+      ctx.strokeStyle = scene.accent; ctx.lineWidth = 3; ctx.stroke();
+      ctx.fillStyle = scene.accent;
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(badgeText, cx, height * 0.155 + badgeH / 2 + 1);
+
+      if (scene.sourceLabel) {
+        ctx.font = `600 ${Math.round(width * 0.022)}px "Noto Sans Telugu", Inter, sans-serif`;
+        ctx.fillStyle = "rgba(226, 232, 240, 0.82)";
+        ctx.fillText(scene.sourceLabel, cx, height * 0.212);
       }
 
-      // Layer 2: Stylized floor & violet contact shadow pool (locked-3d cue)
-      const cx = width * 0.5;
-      const floorY = height * 0.66;
-      const shadowGrad = ctx.createRadialGradient(cx, floorY, 16, cx, floorY, width * 0.32);
-      shadowGrad.addColorStop(0, "rgba(46, 26, 91, 0.68)");
-      shadowGrad.addColorStop(1, "rgba(46, 26, 91, 0)");
-      ctx.save();
-      ctx.translate(cx, floorY);
-      ctx.scale(1, 0.26);
-      ctx.fillStyle = shadowGrad;
-      ctx.beginPath();
-      ctx.arc(0, 0, width * 0.32, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-
-      // Layer 3: Non-circular bean-head character / focal hero orb with rim crescent
-      const heroY = height * 0.48 - Math.sin(clamped * 2.2) * 18 + (1 - pop) * 90;
-      const squashX = 1 + (1 - pop) * 0.14;
-      const squashY = 1 / squashX;
-      ctx.save();
-      ctx.translate(cx, heroY);
-      ctx.scale(squashX, squashY);
-
-      // Torso capsule
-      ctx.fillStyle = "#1E293B";
-      roundRect(ctx, -width * 0.10, width * 0.08, width * 0.20, width * 0.22, width * 0.09);
-      ctx.fill();
-
-      // Bean-head (flat matte paint + rim + shadow side)
-      ctx.fillStyle = "#38BDF8";
-      roundRect(ctx, -width * 0.16, -width * 0.22, width * 0.32, width * 0.34, width * 0.14);
-      ctx.fill();
-      // Dynamic shadow side away from upper-left key
-      ctx.fillStyle = "rgba(46, 26, 91, 0.35)";
-      roundRect(ctx, 0, -width * 0.21, width * 0.15, width * 0.32, width * 0.10);
-      ctx.fill();
-      // Key rim crescent
-      ctx.strokeStyle = scene.accent;
-      ctx.lineWidth = Math.max(4, width * 0.006);
-      ctx.beginPath();
-      ctx.arc(-width * 0.02, -width * 0.05, width * 0.155, Math.PI * 0.85, Math.PI * 1.48);
-      ctx.stroke();
-
-      // Minimal expressive eyes
-      ctx.fillStyle = "#0B0F19";
-      const blink = (clamped % 3.2) > 3.08 ? 0.18 : 1;
-      ctx.beginPath();
-      ctx.ellipse(-width * 0.055, -width * 0.06, width * 0.022, width * 0.032 * blink, 0, 0, Math.PI * 2);
-      ctx.ellipse(width * 0.035, -width * 0.06, width * 0.022, width * 0.032 * blink, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-
-      // Top safe beat badge
-      ctx.fillStyle = "rgba(11, 15, 25, 0.72)";
-      const badgeW = width * 0.34, badgeH = height * 0.034;
-      roundRect(ctx, cx - badgeW / 2, height * 0.165, badgeW, badgeH, badgeH / 2);
-      ctx.fill();
-      ctx.strokeStyle = scene.accent;
-      ctx.lineWidth = 3;
-      ctx.stroke();
-      ctx.fillStyle = scene.accent;
-      ctx.font = `800 ${Math.round(width * 0.032)}px Inter, sans-serif`;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText(`BEAT ${scene.id + 1} · ${scene.label.toUpperCase()}`, cx, height * 0.165 + badgeH / 2 + 2);
-
-      // Safe-zone anchored caption with active gold word highlight
+      // Caption strictly inside safe box (clears 8% sides and 22% bottom UI zone)
       const cap = captions.find(c => clamped >= c.start && clamped < c.end) || captions[captions.length - 1];
       if (cap && cap.text) {
-        const capY = height * 0.72;
-        const words = cap.text.split(/\s+/);
-        const fontSize = Math.round(width * 0.058);
-        ctx.font = `900 ${fontSize}px Inter, sans-serif`;
-        const fullW = Math.min(width * 0.80, ctx.measureText(cap.text).width + width * 0.08);
-        ctx.fillStyle = "rgba(11, 15, 25, 0.78)";
-        roundRect(ctx, cx - fullW / 2, capY - fontSize * 0.95, fullW, fontSize * 1.9, 26);
-        ctx.fill();
+        const fontSize = Math.round(width * 0.046);
+        const maxBoxW = width * 0.80; // clears 8% left + 8% right margins
+        ctx.font = `800 ${fontSize}px "Noto Sans Telugu", Inter, sans-serif`;
+        const lines = wrapTextLines(cap.text, maxBoxW - width * 0.07);
+        const lineH = fontSize * 1.44;
+        const boxH = lines.length * lineH + fontSize * 0.65;
+        const maxBottom = height * 0.755; // strict margin above 22% (0.78) bottom unsafe zone
+        const desiredCenterY = height * 0.69;
+        const boxTop = Math.min(desiredCenterY - boxH / 2, maxBottom - boxH);
 
-        const spaceW = ctx.measureText(" ").width;
-        const totalLineW = words.reduce((a, w) => a + ctx.measureText(w).width, 0) + spaceW * (words.length - 1);
-        let drawX = cx - totalLineW / 2;
-        ctx.textAlign = "left";
-        ctx.textBaseline = "middle";
-        words.forEach((word) => {
-          const isAccent = cap.accent && word.toLowerCase().includes(cap.accent.toLowerCase());
-          ctx.fillStyle = isAccent ? "#FACC15" : "#FFFFFF";
-          ctx.fillText(word, drawX, capY);
-          drawX += ctx.measureText(word).width + spaceW;
+        ctx.fillStyle = "rgba(11, 15, 25, 0.88)";
+        roundRect(cx - maxBoxW / 2, boxTop, maxBoxW, boxH, 24); ctx.fill();
+        ctx.strokeStyle = scene.accent + "99"; ctx.lineWidth = 3; ctx.stroke();
+
+        ctx.textAlign = "left"; ctx.textBaseline = "middle";
+        lines.forEach((lineStr, li) => {
+          const words = lineStr.split(/\s+/);
+          const spaceW = ctx.measureText(" ").width;
+          const totalW = words.reduce((a, w) => a + ctx.measureText(w).width, 0) + spaceW * Math.max(0, words.length - 1);
+          let dx = cx - totalW / 2;
+          const dy = boxTop + fontSize * 0.34 + lineH * (li + 0.5);
+          words.forEach((w) => {
+            const isAccent = cap.accent && w.toLowerCase().includes(cap.accent.toLowerCase());
+            ctx.fillStyle = isAccent ? "#FACC15" : "#FFFFFF";
+            ctx.fillText(w, dx, dy);
+            dx += ctx.measureText(w).width + spaceW;
+          });
         });
       }
+
+      // Safe-zone progress bar just below captions (y = 76.6%, above 78% bottom line)
+      const progW = width * 0.80, progH = Math.max(6, Math.round(height * 0.0045));
+      const progX = cx - progW / 2, progY = height * 0.766;
+      ctx.fillStyle = "rgba(255, 255, 255, 0.16)";
+      roundRect(progX, progY, progW, progH, progH / 2); ctx.fill();
+      ctx.fillStyle = scene.accent;
+      roundRect(progX, progY, progW * (clamped / Math.max(0.1, DURATION)), progH, progH / 2); ctx.fill();
     }
 
-    function roundRect(c, x, y, w, h, r) {
-      c.beginPath();
-      c.roundRect(x, y, w, h, r);
-    }
-
-    // Master deterministic contract exposed for Playwright / HyperFrames
-    const masterShim = {
-      seek(t) { window.seekTo(t); },
-      duration() { return DURATION; }
-    };
-    window.__timelines = [masterShim];
+    window.__timelines = [{ seek(t) { window.seekTo(t); }, duration() { return DURATION; } }];
     window.seekTo = function(t) {
       currentTime = Math.max(0, Math.min(DURATION, Number(t) || 0));
       scrubber.value = currentTime.toFixed(2);
@@ -446,64 +689,50 @@
       }
       if (audioCtx.state === "suspended") audioCtx.resume();
     }
-
     function playProceduralPop(freq = 280) {
       if (!sfxEnabled || isRenderMode) return;
       ensureAudio();
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
+      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
       osc.type = "triangle";
       osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(freq * 1.9, audioCtx.currentTime + 0.08);
-      gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(freq * 1.85, audioCtx.currentTime + 0.08);
+      gain.gain.setValueAtTime(0.11, audioCtx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.14);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      gain.connect(audioDest);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 0.15);
+      osc.connect(gain); gain.connect(audioCtx.destination); gain.connect(audioDest);
+      osc.start(); osc.stop(audioCtx.currentTime + 0.15);
     }
-
     function startVoAt(offsetSec) {
       if (!voBuffer) return;
-      ensureAudio();
-      stopVo();
+      ensureAudio(); stopVo();
       voSource = audioCtx.createBufferSource();
       voSource.buffer = voBuffer;
-      voSource.connect(audioCtx.destination);
-      voSource.connect(audioDest);
+      voSource.connect(audioCtx.destination); voSource.connect(audioDest);
       voSource.start(0, Math.min(offsetSec, Math.max(0, voBuffer.duration - 0.05)));
     }
-    function stopVo() {
-      if (voSource) { try { voSource.stop(); } catch (_) {} voSource = null; }
-    }
+    function stopVo() { if (voSource) { try { voSource.stop(); } catch (_) {} voSource = null; } }
 
     function tick(now) {
       if (!playing) return;
-      const dt = (now - lastPerf) / 1000;
-      lastPerf = now;
+      const dt = (now - lastPerf) / 1000; lastPerf = now;
       currentTime += dt;
       if (currentTime >= DURATION) { currentTime = 0; lastBeatIdx = -1; if (voBuffer) startVoAt(0); }
-      const bIdx = scenes.findIndex(s => currentTime >= s.start && currentTime < s.end);
-      if (bIdx !== lastBeatIdx && bIdx >= 0) { lastBeatIdx = bIdx; playProceduralPop(220 + bIdx * 55); }
+      const bIdx = Math.floor(currentTime / 2.5);
+      if (bIdx !== lastBeatIdx) { lastBeatIdx = bIdx; playProceduralPop(220 + (bIdx % 6) * 48); }
       window.seekTo(currentTime);
       rafId = requestAnimationFrame(tick);
     }
 
     playBtn.onclick = () => {
-      playing = !playing;
-      playBtn.textContent = playing ? "Pause" : "Play";
+      playing = !playing; playBtn.textContent = playing ? "Pause" : "Play";
       if (playing) { lastPerf = performance.now(); startVoAt(currentTime); rafId = requestAnimationFrame(tick); }
       else { cancelAnimationFrame(rafId); stopVo(); }
     };
     scrubber.oninput = (e) => window.seekTo(Number(e.target.value));
     document.getElementById("sfx-toggle").onclick = (e) => {
-      sfxEnabled = !sfxEnabled;
-      e.target.textContent = `SFX: ${sfxEnabled ? "ON" : "OFF"}`;
+      sfxEnabled = !sfxEnabled; e.target.textContent = `SFX: ${sfxEnabled ? "ON" : "OFF"}`;
     };
     document.getElementById("safe-toggle").onclick = (e) => {
-      safeOverlay.classList.toggle("visible");
-      e.target.classList.toggle("active");
+      safeOverlay.classList.toggle("visible"); e.target.classList.toggle("active");
     };
     document.getElementById("res-1080").onclick = () => setRes(1080, 1920, "res-1080");
     document.getElementById("res-720").onclick = () => setRes(720, 1280, "res-720");
@@ -514,17 +743,20 @@
       canvas.width = w; canvas.height = h;
       document.getElementById("res-1080").classList.toggle("active", activeId === "res-1080");
       document.getElementById("res-720").classList.toggle("active", activeId === "res-720");
-      fitViewport();
-      window.seekTo(currentTime);
+      fitViewport(); window.seekTo(currentTime);
     }
 
-    const sceneWrap = document.getElementById("scene-buttons");
-    scenes.forEach(s => {
-      const b = document.createElement("button");
-      b.textContent = `${s.id + 1}: ${s.label}`;
-      b.onclick = () => window.seekTo(s.start);
-      sceneWrap.appendChild(b);
-    });
+    function rebuildSceneButtons() {
+      const sceneWrap = document.getElementById("scene-buttons");
+      sceneWrap.innerHTML = "";
+      scenes.forEach(s => {
+        const b = document.createElement("button");
+        b.textContent = `${s.id + 1}: ${s.label}`;
+        b.onclick = () => window.seekTo(s.start);
+        sceneWrap.appendChild(b);
+      });
+    }
+    rebuildSceneButtons();
 
     document.getElementById("apply-script").onclick = () => { parseCaptions(); window.seekTo(currentTime); };
     document.getElementById("export-srt").onclick = () => {
@@ -535,25 +767,20 @@
         return `00:${m}:${s},${ms}`;
       };
       const srt = captions.map((c, i) => `${i + 1}\n${fmt(c.start)} --> ${fmt(c.end)}\n${c.text}\n`).join("\n");
-      downloadBlob(new Blob([srt], { type: "text/plain" }), "captions.srt");
+      downloadBlob(new Blob([srt], { type: "text/plain;charset=utf-8" }), "captions.srt");
     };
 
     document.getElementById("vo-upload").onchange = async (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
+      const file = e.target.files[0]; if (!file) return;
       ensureAudio();
-      const buf = await file.arrayBuffer();
-      voBuffer = await audioCtx.decodeAudioData(buf);
+      voBuffer = await audioCtx.decodeAudioData(await file.arrayBuffer());
       document.getElementById("vo-status").textContent = `Loaded ${file.name} (${voBuffer.duration.toFixed(1)}s)`;
     };
-
     document.getElementById("preview-tts").onclick = () => {
       if (!("speechSynthesis" in window)) return;
       window.speechSynthesis.cancel();
-      const msg = new SpeechSynthesisUtterance(captions.map(c => c.text).join(". "));
-      window.speechSynthesis.speak(msg);
+      window.speechSynthesis.speak(new SpeechSynthesisUtterance(captions.map(c => c.text).join(". ")));
     };
-
     document.getElementById("contact-sheet-btn").onclick = () => {
       const cols = 6, rows = 3, tw = 180, th = 320;
       const sheet = document.createElement("canvas");
@@ -566,34 +793,23 @@
         drawFrame(t);
         const gx = (i % cols) * tw, gy = Math.floor(i / cols) * th;
         sctx.drawImage(canvas, gx, gy, tw, th);
-        sctx.fillStyle = "rgba(0,0,0,0.68)";
-        sctx.fillRect(gx + 4, gy + 4, 72, 22);
-        sctx.fillStyle = "#FACC15";
-        sctx.font = "bold 13px monospace";
+        sctx.fillStyle = "rgba(0,0,0,0.72)"; sctx.fillRect(gx + 4, gy + 4, 72, 22);
+        sctx.fillStyle = "#FACC15"; sctx.font = "bold 13px monospace";
         sctx.fillText(`${t.toFixed(2)}s`, gx + 10, gy + 20);
       }
       drawFrame(saved);
       sheet.toBlob(b => { if (b) downloadBlob(b, "contact-sheet-6x3.png"); });
     };
-
     document.getElementById("record-btn").onclick = () => {
-      if (activeRecorder && activeRecorder.state === "recording") {
-        exportStatus.textContent = "Recording already in progress...";
-        return;
-      }
-      if (typeof MediaRecorder === "undefined") {
-        exportStatus.textContent = "MediaRecorder unsupported in this browser; use scripts/render-html-mp4.mjs.";
-        return;
-      }
+      if (activeRecorder && activeRecorder.state === "recording") return;
+      if (typeof MediaRecorder === "undefined") { exportStatus.textContent = "Use scripts/render-reel.mjs for MP4 export."; return; }
       ensureAudio();
       const vStream = canvas.captureStream(FPS);
-      const tracks = [...vStream.getVideoTracks(), ...audioDest.stream.getAudioTracks()];
-      const mixed = new MediaStream(tracks);
+      const mixed = new MediaStream([...vStream.getVideoTracks(), ...audioDest.stream.getAudioTracks()]);
       const candidates = ["video/mp4", "video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"];
       const chosenMime = candidates.find(m => MediaRecorder.isTypeSupported(m)) || "";
       const rec = chosenMime ? new MediaRecorder(mixed, { mimeType: chosenMime }) : new MediaRecorder(mixed);
-      activeRecorder = rec;
-      const chunks = [];
+      activeRecorder = rec; const chunks = [];
       rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
       rec.onstop = () => {
         activeRecorder = null;
@@ -605,18 +821,12 @@
       window.seekTo(0); lastBeatIdx = -1; startVoAt(0);
       playing = true; lastPerf = performance.now(); rafId = requestAnimationFrame(tick);
       rec.start();
-      exportStatus.textContent = `Recording ${DURATION}s real-time preview (${window.__rendererMode})...`;
-      setTimeout(() => {
-        playing = false; cancelAnimationFrame(rafId); stopVo();
-        if (rec.state === "recording") rec.stop();
-      }, DURATION * 1000);
+      exportStatus.textContent = `Recording ${DURATION}s (${window.__rendererMode})...`;
+      setTimeout(() => { playing = false; cancelAnimationFrame(rafId); stopVo(); if (rec.state === "recording") rec.stop(); }, DURATION * 1000);
     };
 
     function downloadBlob(blob, filename) {
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = filename;
-      a.click();
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = filename; a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 1500);
     }
 

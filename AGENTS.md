@@ -28,12 +28,14 @@ This repository follows the open **Agent Skills specification** (`agentskills.io
 - Zero hardcoded API keys. Secrets live in `.env` (gitignored) or `client_secret.json` (gitignored).
 - Never delete or skip human approval gates before publishing (`containsSyntheticMedia` review + inauthentic-content check).
 
-## Validation Command
+## Validation & One-Command Reel
 
 Run before committing any skill edit:
 
 ```bash
 npm run validate
+npm run reel -- --script examples/telugu-30s-fact/script.json --out renders/telugu-demo.mp4 --sheet renders/telugu-demo-sheet.png
 ```
 
 Triggers are verified against `tests/evals.json` (3 positive + 3 negative prompts per skill).
+Voice synthesis uses `scripts/build-voice-edge.py` (`edge-tts` — `te-IN-MohanNeural` / `en-US-AndrewMultilingualNeural`, mastered to `-14 LUFS`).

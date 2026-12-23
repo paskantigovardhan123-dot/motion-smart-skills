@@ -13,7 +13,9 @@
     "sync:android": "node scripts/sync-android-assets.mjs",
     "preflight": "node scripts/preflight.mjs",
     "sheet": "node scripts/preview-sheet.mjs",
-    "render:mp4": "node scripts/render-html-mp4.mjs"
+    "render:mp4": "node scripts/render-html-mp4.mjs",
+    "voice": "python scripts/build-voice-edge.py",
+    "reel": "node scripts/render-reel.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.469.0",

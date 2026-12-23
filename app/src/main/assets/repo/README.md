@@ -25,7 +25,19 @@ Play the 27.5-second overview rendered locally with FFmpeg (`1280×720`, H.264 `
 | ![html-to-video-engine 9:16 safe zones](assets/showcase/img_skill_html_engine.jpg) | ![QA contact sheet and -14 LUFS publishing](assets/showcase/img_skill_qa_publisher.jpg) |
 | Deterministic `window.seekTo(t)`, `?render=1`, 9:16 safe margins & 2D fallback | 6×3 timestamped contact sheets, `-14 LUFS` master & safe upload queue |
 
-## End-to-End Example Project: `examples/e2e-seekto-short/`
+## End-to-End Demo #1: `examples/telugu-30s-fact/` (30s Telugu Fact Reel)
+
+One true, sourced scientific fact: **Lightning heats surrounding air to ~50,000 °F (~27,760 °C) — ~5× hotter than the Sun's surface (~10,000 °F / ~5,500 °C)** (source: [NOAA / National Weather Service](https://www.weather.gov/safety/lightning-temperature)).
+
+- [`examples/telugu-30s-fact/hooks.md`](examples/telugu-30s-fact/hooks.md) — 5 Telugu hooks scored on the 100-pt rubric (winner: **`92/100`**)
+- [`examples/telugu-30s-fact/script.json`](examples/telugu-30s-fact/script.json) — 6 scenes × 5 s with 2.5 s visual shifts, distinct props, expressions, `te-IN-MohanNeural` narration, and Telugu captions
+- [`examples/telugu-30s-fact/telugu-demo-sheet.png`](examples/telugu-30s-fact/telugu-demo-sheet.png) — Verified 6×3 timestamped QA contact sheet (`1080×1920`, zero missing glyphs, safe zones respected, HarfBuzz `libass` Telugu shaping)
+
+![30s Telugu Fact Reel 6x3 Contact Sheet](examples/telugu-30s-fact/telugu-demo-sheet.png)
+
+> **Render Note:** The `telugu-demo.mp4` (`1080×1920 @ 30fps`, H.264 `yuv420p`, AAC 48 kHz, `30.00s`, **`-14.03 LUFS`**) was built locally using `--preview-bed` (non-speech timing cues) and the `ffmpeg-libass` fallback because `edge-tts` and Playwright/Chromium are not installed in the headless cloud container. On **Windows 11**, install `edge-tts` + Playwright once to get full spoken Telugu voiceover (`te-IN-MohanNeural`) and the articulated HTML Canvas character render.
+
+## End-to-End Example Project #2: `examples/e2e-seekto-short/`
 
 Complete sample walkthrough demonstrating all 8 skills working together on the original episode **"Why Your Video Drops Frames (1 Clock Fix)"**:
 
@@ -42,10 +54,10 @@ Complete sample walkthrough demonstrating all 8 skills working together on the o
 | 1 | `motion-orchestrator` | Meta-Skill | Progressive-disclosure router managing 6 approval gates (G1→G6), 5 editing intensity levels, and `brand.json` defaults | end-to-end Shorts, Reels, explainers, pipeline planning | Gate plan & `brand.json` |
 | 2 | `motion-design-brain` | Motion | Philosophy-first motion rules: Disney's 12 principles, 4 motion personalities, closed-form 2nd-order spring easing, 60-30-10 color, WCAG, and 5-cue lighting | animation feel, spring curves, easing, `MOTION.md` | `MOTION.md` & spring math |
 | 3 | `kinetic-graphics-packs` | Motion | 11 code-driven visual style presets (`locked-3d`, `zach-d-films`, `minecraft-voxel`, `low-poly-ps1`, `3d-map-route`, `3d-exploded-breakdown`, `kurzgesagt-space`, `stick-figure`, `dan-koe-minimal`, `animated-line-graph`, `blueprint-wireframe`) + `editorial-reel-director` & `telugu-tanglish-7beat` | locked-3d, voxel, PS1 dither, editorial reel, 7-beat | Palette, camera & caption specs |
-| 4 | `html-to-video-engine` | Motion | Deterministic `window.seekTo(t)` HTML5/Canvas/SVG/Three.js/GSAP engine, `?render=1` HUD hiding, 9:16 safe margins (14% top / 22% bottom / 8% sides), Iris Xe 2D fallback & `starter-studio.html` | seekTo rendering, HyperFrames, safe zones, starter-studio | Runnable HTML5 scene & MP4 |
+| 4 | `html-to-video-engine` | Motion | Deterministic `window.seekTo(t)` + `window.loadProject(cfg)` engine, articulated character & 6 scenes with 2.5s shifts, `?render=1`, 9:16 safe margins, bundled `NotoSansTelugu.ttf`, and FFmpeg `libass` fallback | seekTo rendering, HyperFrames, safe zones, starter-studio | Runnable HTML5 scene & MP4 |
 | 5 | `story-hook-and-retention` | Smart | Packaging-first click promise (Title + 3–4 word thumbnail + opening hook), 21 hook formulas, 100-pt rubric, Type A–E story arcs, Telugu/Tanglish 7-beat explainer, fact-check rules | viral hooks, script beats, titles, retention rewrite | `brief.md` & `script.md` |
 | 6 | `reference-video-deconstructor` | Smart | Shot-by-shot `VIDEO.md` analyzer classifying 7 production types, camera moves, BPM cut rate, audio layers, and non-plagiarizing Gap List | dissect reference video, `VIDEO.md`, cut rate BPM | `VIDEO.md` & Gap List |
-| 7 | `motion-qa-and-sound-master` | Smart | 6-property formal timeline invariants, mutation QA probes, 6×3 contact-sheet overlap audit, `-14 LUFS` voice-first audio mastering (`< -1.0 dBTP`), and shipping report | QA audit, loudnorm, clipping fix, pre-export review | `qa-report.md` & master WAV |
+| 7 | `motion-qa-and-sound-master` | Smart | 6-property formal timeline invariants, mutation QA probes, 6×3 contact-sheet audit (incl. frame-0 & Telugu HarfBuzz shaping), `-14 LUFS` voice-first audio mastering (`< -1.0 dBTP`), and shipping report | QA audit, loudnorm, clipping fix, pre-export review | `qa-report.md` & master WAV |
 | 8 | `youtube-auto-publisher` | Smart | Shorts SEO, `00:00` chapters, `metadata.json` sidecar schema, `containsSyntheticMedia` flag, `<2 MB` thumbnail check, and safe Data API v3 upload queue | metadata.json, YouTube chapters, `publishAt`, batch upload | `<slug>.json` & upload log |
 
 ## Quick Install Across Agents
@@ -87,17 +99,30 @@ cp -r skills/* .agents/skills/
 ### ChatGPT / Custom GPTs
 Upload `AGENTS.md` + the specific `SKILL.md` (and `references/` files you need) into Project Knowledge or Custom GPT Files.
 
-## Local Toolchain & Pipeline Scripts
+## Local Toolchain & One-Command Reel Pipeline (Windows 11)
 
 Default stack uses 100% free, open-source tools (no paid API keys required):
 
-```bash
+```powershell
+# One-time setup on Windows 11 (16 GB RAM, Intel Iris Xe)
+winget install Gyan.FFmpeg
+pip install edge-tts
+npm install
+npx playwright install chromium
+
+# One command: script.json -> edge-tts voice (-14 LUFS) -> animation -> MP4 + 6x3 contact sheet
+npm run reel -- --script examples/telugu-30s-fact/script.json --out renders/telugu-demo.mp4 --sheet renders/telugu-demo-sheet.png
+
+# Other individual commands
+npm run voice -- --script examples/telugu-30s-fact/script.json --out-dir renders/voice --voice te-IN-MohanNeural
 npm run validate                                # Validate frontmatter, lengths, links across all 8 skills
 npm run preflight                               # Check Node 20+, Python 3.11+, FFmpeg, Playwright, edge-tts, kokoro-onnx, whisper-cli
 npm run sheet -- --html skills/html-to-video-engine/assets/starter-studio.html --out renders/sheet.png
 npm run render:mp4 -- --html skills/html-to-video-engine/assets/starter-studio.html --out renders/demo.mp4 --fps 30 --duration 12
 python scripts/youtube-queue-upload.py --queue ./queue --dry-run
 ```
+
+> **Telugu Font Tip:** `skills/html-to-video-engine/assets/fonts/NotoSansTelugu.ttf` (888 KB full variable TTF covering 50/53 Telugu base codepoints) is bundled locally. Always render Telugu text through Chromium or FFmpeg **`libass`** (HarfBuzz) rather than FFmpeg `drawtext` so ottulu/gunintam ligatures shape accurately.
 
 ## Repository Structure
 
@@ -112,12 +137,13 @@ motion-smart-skills/
 ├── assets/
 │   └── showcase/                               # 6 skill visuals + how-it-works.mp4 (27.5s, 720p)
 ├── examples/
+│   ├── telugu-30s-fact/                        # 30s sourced Telugu reel (hooks.md, script.json, contact sheet)
 │   └── e2e-seekto-short/                       # Full Gate 1–6 sample episode
 ├── skills/
 │   ├── motion-orchestrator/
 │   ├── motion-design-brain/
 │   ├── kinetic-graphics-packs/
-│   ├── html-to-video-engine/
+│   ├── html-to-video-engine/                   # Includes starter-studio.html + NotoSansTelugu.ttf
 │   ├── story-hook-and-retention/
 │   ├── reference-video-deconstructor/
 │   ├── motion-qa-and-sound-master/
@@ -126,6 +152,8 @@ motion-smart-skills/
 │   ├── validate-skills.mjs
 │   ├── sync-android-assets.mjs
 │   ├── preflight.mjs
+│   ├── build-voice-edge.py                     # edge-tts (Telugu/English) + -14 LUFS mastering + timings.json
+│   ├── render-reel.mjs                         # One-command pipeline (Playwright or FFmpeg+libass fallback)
 │   ├── preview-sheet.mjs
 │   ├── render-html-mp4.mjs
 │   └── youtube-queue-upload.py

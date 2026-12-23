@@ -49,11 +49,12 @@ Keep primary captions and hero callouts strictly inside the inner **84% × 64%**
 
 ## Browser Preview vs Final Render
 
-- **Interactive Studio (`assets/starter-studio.html`):** Full live scrubber, scene jumps, 720p/1080p toggle, safe-zone overlay, live caption editor, SRT export, procedural Web Audio SFX, VO MP3/WAV upload (`MediaStreamAudioDestinationNode`), 6×3 contact-sheet PNG download, and quick `MediaRecorder` export.
-- **Audio Caveat:** Browser `SpeechSynthesis` is **preview-only** and cannot be piped reliably into headless MP4 capture. Use `edge-tts`, `kokoro-onnx`, or recorded narration for Gate 5.
-- **Final Deterministic Export:** Run `scripts/render-html-mp4.mjs` (Playwright `?render=1` frame-by-frame PNG capture → FFmpeg H.264 `yuv420p`, CRF 18, `-14 LUFS`, `+faststart`).
+- **Interactive Studio (`assets/starter-studio.html`):** Full live scrubber, articulated flat-paint host character (face, blinking eyes, eyebrows, 6 expressions, arms, legs, contact shadow), 6 distinct scene backgrounds/props/camera moves with a **visual shift every ~2.5 s**, 720p/1080p toggle, safe-zone overlay, live Telugu/English caption editor (`NotoSansTelugu.ttf` bundled), SRT export, procedural Web Audio SFX, VO MP3/WAV upload (`MediaStreamAudioDestinationNode`), 6×3 contact-sheet PNG download, and quick `MediaRecorder` export.
+- **External Project Injection:** Exposes `window.loadProject(cfg)` so `scripts/render-reel.mjs` injects audio-timed scenes and captions straight from `script.json` + `timings.json`.
+- **Audio Caveat:** Browser `SpeechSynthesis` is **preview-only**. Use `scripts/build-voice-edge.py` (`edge-tts` with `te-IN-MohanNeural` or `en-US-AndrewMultilingualNeural`) for real MP4 voiceover.
+- **Final Deterministic Export:** Run `scripts/render-reel.mjs` (one-command `script.json -> voice -> animation -> MP4 + 6x3 sheet`). Uses Playwright `?render=1` capture when installed, or automatically falls back to deterministic **FFmpeg + `libass` (HarfBuzz Telugu shaping)** when Chromium/Playwright is unavailable. Never use FFmpeg `drawtext` for Telugu/Indic ligatures.
 
 ## References & Assets
 
 - `references/render-targets.md` — FFmpeg presets, HyperFrames adapter notes, and Iris Xe tuning.
-- `assets/starter-studio.html` — Complete runnable 9:16 single-file HTML5 motion studio template.
+- `assets/starter-studio.html` — Complete runnable 9:16 single-file HTML5 motion studio template with articulated character & Telugu font.
