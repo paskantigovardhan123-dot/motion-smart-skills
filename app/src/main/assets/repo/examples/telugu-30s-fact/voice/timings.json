@@ -1,19 +1,19 @@
 {
-  "title": "మెరుపు vs సూర్యుడు — 5 రెట్లు వేడి!",
+  "title": "Lightning vs Sun — 5x Hotter!",
   "language": "te",
   "voice": "te-IN-MohanNeural",
-  "mode": "preview-cue-bed-no-speech",
-  "duration": 30.0,
+  "mode": "edge-tts",
+  "duration": 33.941,
   "audioFile": "/app/applet/examples/telugu-30s-fact/voice/voice_master.wav",
   "srtFile": "/app/applet/examples/telugu-30s-fact/voice/captions.srt",
   "loudness": {
-    "duration_sec": 30.0,
+    "duration_sec": 33.761,
     "target_lufs": -14.0,
     "target_tp_db": -1.2,
     "target_lra_lu": 3.0,
     "measured_i": "-14.03",
     "measured_tp": "-4.21",
-    "measured_lra": "0.30"
+    "measured_lra": "2.10"
   },
   "source": {
     "name": "NOAA / National Weather Service",
@@ -25,395 +25,455 @@
       "id": 0,
       "label": "Hook",
       "duration": 5.0,
-      "badge": "సైన్స్ నిజం · 01",
-      "sourceLabel": "ఆధారం: NOAA / National Weather Service",
-      "beatTagA": "0.0s — ప్రధాన హుక్",
-      "beatTagB": "2.5s — సూర్యుడితో పోలిక",
-      "bgTop": "#1E1B4B",
-      "bgBot": "#0B0F19",
+      "badge": "SCIENCE FACT",
+      "sourceLabel": "Source: NOAA / NWS",
+      "bgTop": "#0B1026",
+      "bgBot": "#1E1B4B",
       "accent": "#FACC15",
+      "world": "storm",
       "prop": "lightning",
       "camera": "punch_in",
+      "pose": "shocked_jump",
       "expr": "shocked",
-      "heroStat": "5× వేడి!",
-      "heroLabel": "మెరుపు vs సూర్యుడి ఉపరితలం",
+      "heroStat": "5x HOTTER",
+      "heroLabel": "Lightning vs the Sun's surface",
       "heroStatAlt": "50,000°F",
-      "heroLabelAlt": "మెరుపు చుట్టూ ఉన్న గాలి ఉష్ణోగ్రత",
+      "heroLabelAlt": "Superheated air around a bolt",
       "narration": "మెరుపు సూర్యుని ఉపరితలం కంటే ఐదు రెట్లు వేడిగా ఉంటుంది!",
-      "caption": "మెరుపు సూర్యుని ఉపరితలం కంటే ఐదు రెట్లు వేడిగా ఉంటుంది!",
-      "accentWord": "ఐదు",
+      "caption": "Lightning is FIVE times hotter than the Sun's surface!",
+      "accentWord": "FIVE",
       "start": 0.0,
-      "end": 5.0,
-      "audioDuration": 5.0
+      "end": 3.852,
+      "audioDuration": 3.672
     },
     {
       "id": 1,
       "label": "Sun",
       "duration": 5.0,
-      "badge": "సూర్యుడి వేడి · 02",
-      "sourceLabel": "NOAA: సూర్యుని ఉపరితలం ~10,000°F",
-      "beatTagA": "సూర్యుడి ఉపరితలం",
-      "beatTagB": "దాదాపు 5,500°C",
-      "bgTop": "#431407",
-      "bgBot": "#0B0F19",
+      "badge": "THE SUN",
+      "sourceLabel": "Source: NOAA / NWS",
+      "bgTop": "#270B03",
+      "bgBot": "#7C2D12",
       "accent": "#FB923C",
+      "world": "space_sun",
       "prop": "sun",
       "camera": "pan_left",
+      "pose": "thinking_point",
       "expr": "curious",
       "heroStat": "10,000°F",
-      "heroLabel": "సూర్యుడి ఉపరితల ఉష్ణోగ్రత",
+      "heroLabel": "Sun's surface temperature",
       "heroStatAlt": "~5,500°C",
-      "heroLabelAlt": "ఇదే మనకు తెలిసిన అత్యంత వేడి?",
+      "heroLabelAlt": "Wait — is that really cooler?",
       "narration": "సూర్యుని ఉపరితల ఉష్ణోగ్రత దాదాపు పది వేల డిగ్రీల ఫారెన్‌హీట్ మాత్రమే.",
-      "caption": "సూర్యుని ఉపరితలం దాదాపు 10,000°F మాత్రమే!",
-      "accentWord": "10,000°F",
-      "start": 5.0,
-      "end": 10.0,
-      "audioDuration": 5.0
+      "caption": "The Sun's surface is only about 10,000°F!",
+      "accentWord": "10,000°F!",
+      "start": 3.852,
+      "end": 8.843,
+      "audioDuration": 4.811
     },
     {
       "id": 2,
       "label": "Compare",
       "duration": 5.0,
-      "badge": "పోలిక · 03",
-      "sourceLabel": "NOAA: మెరుపు ~50,000°F (~27,760°C)",
-      "beatTagA": "1× vs 5× పోలిక",
-      "beatTagB": "మెరుపు ఆధిక్యం",
-      "bgTop": "#082F49",
-      "bgBot": "#0B0F19",
+      "badge": "THE COMPARISON",
+      "sourceLabel": "Source: NOAA / NWS",
+      "bgTop": "#05192B",
+      "bgBot": "#0C4A6E",
       "accent": "#38BDF8",
+      "world": "compare_lab",
       "prop": "chart",
       "camera": "tilt_up",
+      "pose": "excited_wide",
       "expr": "excited",
       "heroStat": "50,000°F",
-      "heroLabel": "ఒక్క మెరుపు సృష్టించే వేడి",
+      "heroLabel": "Air heated by one bolt",
       "heroStatAlt": "~27,760°C",
-      "heroLabelAlt": "సూర్యుడి ఉపరితలం కంటే 5 రెట్లు ఎక్కువ!",
+      "heroLabelAlt": "Five times hotter than the Sun!",
       "narration": "కానీ ఒక్క మెరుపు తన చుట్టూ ఉన్న గాలిని యాభై వేల డిగ్రీలకు వేడెక్కిస్తుంది.",
-      "caption": "కానీ ఒక్క మెరుపు గాలిని 50,000°F వేడి చేస్తుంది!",
-      "accentWord": "50,000°F",
-      "start": 10.0,
-      "end": 15.0,
-      "audioDuration": 5.0
+      "caption": "One bolt heats surrounding air to 50,000°F!",
+      "accentWord": "50,000°F!",
+      "start": 8.843,
+      "end": 14.012,
+      "audioDuration": 4.989
     },
     {
       "id": 3,
       "label": "Why",
       "duration": 5.0,
-      "badge": "కారణం ఏంటి? · 04",
-      "sourceLabel": "విద్యుత్ నిరోధక శక్తి (Air Resistance)",
-      "beatTagA": "గాలి బలహీన వాహకం",
-      "beatTagB": "భారీ విద్యుత్ ప్రవాహం",
-      "bgTop": "#2E1065",
-      "bgBot": "#070B14",
-      "accent": "#A78BFA",
-      "prop": "gears",
+      "badge": "WHY SO HOT?",
+      "sourceLabel": "Air Resistance Physics",
+      "bgTop": "#170733",
+      "bgBot": "#3B0764",
+      "accent": "#C084FC",
+      "world": "plasma_channel",
+      "prop": "plasma",
       "camera": "dolly_in",
+      "pose": "explaining_lean",
       "expr": "focused",
-      "heroStat": "నిరోధకత",
-      "heroLabel": "గాలి విద్యుత్‌ను సులభంగా పంపదు",
-      "heroStatAlt": "సూపర్ హీట్",
-      "heroLabelAlt": "భారీ కరెంట్‌ను అడ్డుకోవడం వల్లే ఈ వేడి!",
+      "heroStat": "RESISTANCE",
+      "heroLabel": "Air fights massive electric current",
+      "heroStatAlt": "SUPERHEATED",
+      "heroLabelAlt": "Blocking current turns air to plasma!",
       "narration": "గాలి విద్యుత్‌ను సరిగ్గా పంపదు. ఆ భారీ కరెంట్‌ను అడ్డుకోవడం వల్లే గాలి విపరీతంగా వేడెక్కుతుంది.",
-      "caption": "గాలి భారీ కరెంట్‌ను అడ్డుకోవడం వల్లే ఈ వేడి!",
-      "accentWord": "కరెంట్‌ను",
-      "start": 15.0,
-      "end": 20.0,
-      "audioDuration": 5.0
+      "caption": "Air resists giant current — and superheats fast!",
+      "accentWord": "resists",
+      "start": 14.012,
+      "end": 21.315,
+      "audioDuration": 7.123
     },
     {
       "id": 4,
       "label": "Safety",
       "duration": 5.0,
-      "badge": "ముఖ్య సూచన · 05",
-      "sourceLabel": "NOAA భద్రతా నియమం: సురక్షిత గదిలో ఉండండి",
-      "beatTagA": "మెరుపు శక్తిని తక్కువ అంచనా వేయకండి",
-      "beatTagB": "ఉరుములు వస్తే లోపలే ఉండండి",
-      "bgTop": "#3B0A1E",
-      "bgBot": "#0B0F19",
+      "badge": "STORM SAFETY",
+      "sourceLabel": "Source: NOAA Safety Rule",
+      "bgTop": "#1F091A",
+      "bgBot": "#0F172A",
       "accent": "#FB7185",
-      "prop": "gauge",
-      "camera": "slow_orbit",
+      "world": "run_indoors",
+      "prop": "house",
+      "camera": "track_right",
+      "pose": "running_indoors",
       "expr": "worried",
-      "heroStat": "జాగ్రత్త!",
-      "heroLabel": "ఉరుములు వినిపిస్తే బయట ఉండకండి",
-      "heroStatAlt": "లోపలే ఉండండి",
-      "heroLabelAlt": "భద్రమైన భవనం లేదా వాహనంలోకి వెళ్ళండి",
+      "heroStat": "GET INSIDE",
+      "heroLabel": "Skip trees — head for shelter",
+      "heroStatAlt": "STAY SAFE",
+      "heroLabelAlt": "Thunder means lightning is close!",
       "narration": "అందుకే ఉరుములు, మెరుపులు వచ్చినప్పుడు చెట్ల కింద కాదు, సురక్షితమైన గదిలో ఉండండి.",
-      "caption": "ఉరుములు వస్తే సురక్షితమైన గదిలో ఉండండి!",
-      "accentWord": "సురక్షితమైన",
-      "start": 20.0,
-      "end": 25.0,
-      "audioDuration": 5.0
+      "caption": "Skip trees — run into a safe room during storms!",
+      "accentWord": "safe",
+      "start": 21.315,
+      "end": 26.979,
+      "audioDuration": 5.484
     },
     {
       "id": 5,
       "label": "Proof",
       "duration": 5.0,
-      "badge": "ధృవీకరించిన నిజం · 06",
-      "sourceLabel": "మూలం: weather.gov / noaa.gov",
-      "beatTagA": "NOAA / NWS సైన్స్ ఆధారం",
-      "beatTagB": "మర్చిపోకుండా షేర్ చేయండి",
-      "bgTop": "#064E3B",
-      "bgBot": "#0B0F19",
+      "badge": "VERIFIED FACT",
+      "sourceLabel": "weather.gov / noaa.gov",
+      "bgTop": "#042F2E",
+      "bgBot": "#065F46",
       "accent": "#34D399",
+      "world": "verified_dawn",
       "prop": "shield",
       "camera": "pull_back",
+      "pose": "happy_wave",
       "expr": "happy",
-      "heroStat": "5× నిజం",
-      "heroLabel": "NOAA & NWS శాస్త్రీయ ఆధారం",
-      "heroStatAlt": "షేర్ చేయండి",
-      "heroLabelAlt": "ఇలాంటి తెలుగు సైన్స్ నిజాల కోసం!",
+      "heroStat": "5x VERIFIED",
+      "heroLabel": "NOAA & NWS science proof",
+      "heroStatAlt": "SHARE THIS",
+      "heroLabelAlt": "Pass this real fact to a friend!",
       "narration": "ఇది పూర్తిగా ధృవీకరించిన సైన్స్ నిజం. ఈ విషయం మీ స్నేహితులకు తప్పకుండా షేర్ చేయండి!",
-      "caption": "ఈ నిజం మీ స్నేహితులకు షేర్ చేయండి!",
-      "accentWord": "షేర్",
-      "start": 25.0,
-      "end": 30.0,
-      "audioDuration": 5.0
+      "caption": "Verified science fact — share it with a friend!",
+      "accentWord": "share",
+      "start": 26.979,
+      "end": 33.941,
+      "audioDuration": 6.782
     }
   ],
   "captions": [
     {
       "sceneId": 0,
       "start": 0.0,
-      "end": 5.0,
-      "text": "మెరుపు సూర్యుని ఉపరితలం కంటే ఐదు రెట్లు వేడిగా ఉంటుంది!",
-      "accent": "ఐదు",
+      "end": 3.852,
+      "text": "Lightning is FIVE times hotter than the Sun's surface!",
+      "accent": "FIVE",
       "words": [
         {
-          "text": "మెరుపు",
+          "text": "Lightning",
           "start": 0.0,
-          "end": 0.625
+          "end": 0.718
         },
         {
-          "text": "సూర్యుని",
-          "start": 0.625,
-          "end": 1.458
+          "text": "is",
+          "start": 0.718,
+          "end": 0.878
         },
         {
-          "text": "ఉపరితలం",
-          "start": 1.458,
-          "end": 2.188
+          "text": "FIVE",
+          "start": 0.878,
+          "end": 1.197
         },
         {
-          "text": "కంటే",
-          "start": 2.188,
-          "end": 2.604
+          "text": "times",
+          "start": 1.197,
+          "end": 1.597
         },
         {
-          "text": "ఐదు",
-          "start": 2.604,
-          "end": 2.917
+          "text": "hotter",
+          "start": 1.597,
+          "end": 2.075
         },
         {
-          "text": "రెట్లు",
-          "start": 2.917,
-          "end": 3.542
+          "text": "than",
+          "start": 2.075,
+          "end": 2.395
         },
         {
-          "text": "వేడిగా",
-          "start": 3.542,
-          "end": 4.167
+          "text": "the",
+          "start": 2.395,
+          "end": 2.634
         },
         {
-          "text": "ఉంటుంది!",
-          "start": 4.167,
-          "end": 5.0
+          "text": "Sun's",
+          "start": 2.634,
+          "end": 3.033
+        },
+        {
+          "text": "surface!",
+          "start": 3.033,
+          "end": 3.672
         }
       ]
     },
     {
       "sceneId": 1,
-      "start": 5.0,
-      "end": 10.0,
-      "text": "సూర్యుని ఉపరితలం దాదాపు 10,000°F మాత్రమే!",
-      "accent": "10,000°F",
+      "start": 3.852,
+      "end": 8.843,
+      "text": "The Sun's surface is only about 10,000°F!",
+      "accent": "10,000°F!",
       "words": [
         {
-          "text": "సూర్యుని",
-          "start": 5.0,
-          "end": 6.081
+          "text": "The",
+          "start": 3.852,
+          "end": 4.264
         },
         {
-          "text": "ఉపరితలం",
-          "start": 6.081,
-          "end": 7.027
+          "text": "Sun's",
+          "start": 4.264,
+          "end": 4.952
         },
         {
-          "text": "దాదాపు",
-          "start": 7.027,
-          "end": 7.838
+          "text": "surface",
+          "start": 4.952,
+          "end": 5.914
         },
         {
-          "text": "10,000°F",
-          "start": 7.838,
-          "end": 8.919
+          "text": "is",
+          "start": 5.914,
+          "end": 6.189
         },
         {
-          "text": "మాత్రమే!",
-          "start": 8.919,
-          "end": 10.0
+          "text": "only",
+          "start": 6.189,
+          "end": 6.739
+        },
+        {
+          "text": "about",
+          "start": 6.739,
+          "end": 7.426
+        },
+        {
+          "text": "10,000°F!",
+          "start": 7.426,
+          "end": 8.663
         }
       ]
     },
     {
       "sceneId": 2,
-      "start": 10.0,
-      "end": 15.0,
-      "text": "కానీ ఒక్క మెరుపు గాలిని 50,000°F వేడి చేస్తుంది!",
-      "accent": "50,000°F",
+      "start": 8.843,
+      "end": 14.012,
+      "text": "One bolt heats surrounding air to 50,000°F!",
+      "accent": "50,000°F!",
       "words": [
         {
-          "text": "కానీ",
-          "start": 10.0,
-          "end": 10.476
+          "text": "One",
+          "start": 8.843,
+          "end": 9.248
         },
         {
-          "text": "ఒక్క",
-          "start": 10.476,
-          "end": 10.952
+          "text": "bolt",
+          "start": 9.248,
+          "end": 9.787
         },
         {
-          "text": "మెరుపు",
-          "start": 10.952,
-          "end": 11.667
+          "text": "heats",
+          "start": 9.787,
+          "end": 10.461
         },
         {
-          "text": "గాలిని",
-          "start": 11.667,
-          "end": 12.381
+          "text": "surrounding",
+          "start": 10.461,
+          "end": 11.944
         },
         {
-          "text": "50,000°F",
-          "start": 12.381,
-          "end": 13.333
+          "text": "air",
+          "start": 11.944,
+          "end": 12.349
         },
         {
-          "text": "వేడి",
-          "start": 13.333,
-          "end": 13.81
+          "text": "to",
+          "start": 12.349,
+          "end": 12.618
         },
         {
-          "text": "చేస్తుంది!",
-          "start": 13.81,
-          "end": 15.0
+          "text": "50,000°F!",
+          "start": 12.618,
+          "end": 13.832
         }
       ]
     },
     {
       "sceneId": 3,
-      "start": 15.0,
-      "end": 20.0,
-      "text": "గాలి భారీ కరెంట్‌ను అడ్డుకోవడం వల్లే ఈ వేడి!",
-      "accent": "కరెంట్‌ను",
+      "start": 14.012,
+      "end": 21.315,
+      "text": "Air resists giant current — and superheats fast!",
+      "accent": "resists",
       "words": [
         {
-          "text": "గాలి",
-          "start": 15.0,
-          "end": 15.526
+          "text": "Air",
+          "start": 14.012,
+          "end": 14.533
         },
         {
-          "text": "భారీ",
-          "start": 15.526,
-          "end": 16.053
+          "text": "resists",
+          "start": 14.533,
+          "end": 15.749
         },
         {
-          "text": "కరెంట్‌ను",
-          "start": 16.053,
-          "end": 17.237
+          "text": "giant",
+          "start": 15.749,
+          "end": 16.618
         },
         {
-          "text": "అడ్డుకోవడం",
-          "start": 17.237,
-          "end": 18.553
+          "text": "current",
+          "start": 16.618,
+          "end": 17.834
         },
         {
-          "text": "వల్లే",
-          "start": 18.553,
-          "end": 19.211
+          "text": "—",
+          "start": 17.834,
+          "end": 18.008
         },
         {
-          "text": "ఈ",
-          "start": 19.211,
-          "end": 19.342
+          "text": "and",
+          "start": 18.008,
+          "end": 18.529
         },
         {
-          "text": "వేడి!",
-          "start": 19.342,
-          "end": 20.0
+          "text": "superheats",
+          "start": 18.529,
+          "end": 20.266
+        },
+        {
+          "text": "fast!",
+          "start": 20.266,
+          "end": 21.135
         }
       ]
     },
     {
       "sceneId": 4,
-      "start": 20.0,
-      "end": 25.0,
-      "text": "ఉరుములు వస్తే సురక్షితమైన గదిలో ఉండండి!",
-      "accent": "సురక్షితమైన",
+      "start": 21.315,
+      "end": 26.979,
+      "text": "Skip trees — run into a safe room during storms!",
+      "accent": "safe",
       "words": [
         {
-          "text": "ఉరుములు",
-          "start": 20.0,
-          "end": 21.0
+          "text": "Skip",
+          "start": 21.315,
+          "end": 21.878
         },
         {
-          "text": "వస్తే",
-          "start": 21.0,
-          "end": 21.714
+          "text": "trees",
+          "start": 21.878,
+          "end": 22.581
         },
         {
-          "text": "సురక్షితమైన",
-          "start": 21.714,
-          "end": 23.286
+          "text": "—",
+          "start": 22.581,
+          "end": 22.721
         },
         {
-          "text": "గదిలో",
-          "start": 23.286,
-          "end": 24.0
+          "text": "run",
+          "start": 22.721,
+          "end": 23.143
         },
         {
-          "text": "ఉండండి!",
-          "start": 24.0,
-          "end": 25.0
+          "text": "into",
+          "start": 23.143,
+          "end": 23.706
+        },
+        {
+          "text": "a",
+          "start": 23.706,
+          "end": 23.846
+        },
+        {
+          "text": "safe",
+          "start": 23.846,
+          "end": 24.409
+        },
+        {
+          "text": "room",
+          "start": 24.409,
+          "end": 24.971
+        },
+        {
+          "text": "during",
+          "start": 24.971,
+          "end": 25.815
+        },
+        {
+          "text": "storms!",
+          "start": 25.815,
+          "end": 26.799
         }
       ]
     },
     {
       "sceneId": 5,
-      "start": 25.0,
-      "end": 30.0,
-      "text": "ఈ నిజం మీ స్నేహితులకు షేర్ చేయండి!",
-      "accent": "షేర్",
+      "start": 26.979,
+      "end": 33.941,
+      "text": "Verified science fact — share it with a friend!",
+      "accent": "share",
       "words": [
         {
-          "text": "ఈ",
-          "start": 25.0,
-          "end": 25.172
+          "text": "Verified",
+          "start": 26.979,
+          "end": 28.37
         },
         {
-          "text": "నిజం",
-          "start": 25.172,
-          "end": 25.862
+          "text": "science",
+          "start": 28.37,
+          "end": 29.587
         },
         {
-          "text": "మీ",
-          "start": 25.862,
-          "end": 26.207
+          "text": "fact",
+          "start": 29.587,
+          "end": 30.283
         },
         {
-          "text": "స్నేహితులకు",
-          "start": 26.207,
-          "end": 28.103
+          "text": "—",
+          "start": 30.283,
+          "end": 30.457
         },
         {
-          "text": "షేర్",
-          "start": 28.103,
-          "end": 28.793
+          "text": "share",
+          "start": 30.457,
+          "end": 31.326
         },
         {
-          "text": "చేయండి!",
-          "start": 28.793,
-          "end": 30.0
+          "text": "it",
+          "start": 31.326,
+          "end": 31.674
+        },
+        {
+          "text": "with",
+          "start": 31.674,
+          "end": 32.369
+        },
+        {
+          "text": "a",
+          "start": 32.369,
+          "end": 32.543
+        },
+        {
+          "text": "friend!",
+          "start": 32.543,
+          "end": 33.761
         }
       ]
     }

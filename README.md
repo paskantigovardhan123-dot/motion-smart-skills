@@ -30,12 +30,12 @@ Play the 27.5-second overview rendered locally with FFmpeg (`1280×720`, H.264 `
 One true, sourced scientific fact: **Lightning heats surrounding air to ~50,000 °F (~27,760 °C) — ~5× hotter than the Sun's surface (~10,000 °F / ~5,500 °C)** (source: [NOAA / National Weather Service](https://www.weather.gov/safety/lightning-temperature)).
 
 - [`examples/telugu-30s-fact/hooks.md`](examples/telugu-30s-fact/hooks.md) — 5 Telugu hooks scored on the 100-pt rubric (winner: **`92/100`**)
-- [`examples/telugu-30s-fact/script.json`](examples/telugu-30s-fact/script.json) — 6 scenes × 5 s with 2.5 s visual shifts, distinct props, expressions, `te-IN-MohanNeural` narration, and Telugu captions
-- [`examples/telugu-30s-fact/telugu-demo-sheet.png`](examples/telugu-30s-fact/telugu-demo-sheet.png) — Verified 6×3 timestamped QA contact sheet (`1080×1920`, zero missing glyphs, safe zones respected, HarfBuzz `libass` Telugu shaping)
+- [`examples/telugu-30s-fact/script.json`](examples/telugu-30s-fact/script.json) — 6 scenes with **100% English on-screen text**, **Telugu `te-IN-MohanNeural` narration**, distinct animated worlds/poses (lightning strike, Sun, 5× thermal bars, plasma tunnel, running indoors, verified dawn shield), zero timing tags, and all fonts `>= 36 px`
+- [`examples/telugu-30s-fact/telugu-demo-sheet.png`](examples/telugu-30s-fact/telugu-demo-sheet.png) — Verified 6×3 timestamped QA contact sheet extracted from the Playwright Chromium render (`1080×1920 @ 30fps`)
 
 ![30s Telugu Fact Reel 6x3 Contact Sheet](examples/telugu-30s-fact/telugu-demo-sheet.png)
 
-> **Render Note:** The `telugu-demo.mp4` (`1080×1920 @ 30fps`, H.264 `yuv420p`, AAC 48 kHz, `30.00s`, **`-14.03 LUFS`**) was built locally using `--preview-bed` (non-speech timing cues) and the `ffmpeg-libass` fallback because `edge-tts` and Playwright/Chromium are not installed in the headless cloud container. On **Windows 11**, install `edge-tts` + Playwright once to get full spoken Telugu voiceover (`te-IN-MohanNeural`) and the articulated HTML Canvas character render.
+> **Verified Render:** `telugu-demo.mp4` (`1080×1920 @ 30fps`, H.264 `yuv420p`, AAC `48 kHz` stereo, `33.83s`, `6.18 MB`) rendered via **Playwright Chromium** (`playwright-html-canvas`, 4 parallel workers) with real **`edge-tts`** Telugu speech (`te-IN-MohanNeural`, **`-14.03 LUFS`**, `-4.21 dBTP`, `2.10 LU`). `scripts/render-reel.mjs` now strictly rejects `--preview-bed`, non-speech audio, FFmpeg fallback, and Telugu characters in English on-screen fields.
 
 ## End-to-End Example Project #2: `examples/e2e-seekto-short/`
 

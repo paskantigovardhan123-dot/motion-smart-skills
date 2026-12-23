@@ -6,6 +6,18 @@
   <title>Motion Smart Skills — Deterministic 9:16 Starter Studio</title>
   <style>
     @font-face {
+      font-family: "Space Grotesk";
+      src: url("./fonts/SpaceGrotesk.ttf") format("truetype");
+      font-weight: 100 900;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Inter";
+      src: url("./fonts/Inter.ttf") format("truetype");
+      font-weight: 100 900;
+      font-display: block;
+    }
+    @font-face {
       font-family: "Noto Sans Telugu";
       src: url("./fonts/NotoSansTelugu.ttf") format("truetype");
       font-weight: 100 900;
@@ -19,11 +31,10 @@
       --muted: #9ca3af;
       --cyan: #38bdf8;
       --gold: #facc15;
-      --danger: #f43f5e;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: "Noto Sans Telugu", Inter, system-ui, -apple-system, sans-serif;
+      font-family: "Inter", "Space Grotesk", "Noto Sans Telugu", system-ui, sans-serif;
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
@@ -33,7 +44,7 @@
     }
     body.render-mode { display: block; background: #000; overflow: hidden; }
     body.render-mode .hud, body.render-mode .sidebar { display: none !important; }
-    body.render-mode .stage-wrap { padding: 0; }
+    body.render-mode .stage-wrap { padding: 0; display: block; height: auto; background: none; }
     body.render-mode #viewport-fit { transform: none !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; }
 
     .stage-wrap {
@@ -56,7 +67,7 @@
     .safe-bottom { position: absolute; bottom: 0; left: 0; right: 0; height: 22%; background: rgba(244,63,94,0.14); border-top: 3px dashed rgba(244,63,94,0.85); }
     .safe-left { position: absolute; top: 14%; bottom: 22%; left: 0; width: 8%; background: rgba(250,204,21,0.10); border-right: 3px dashed rgba(250,204,21,0.75); }
     .safe-right { position: absolute; top: 14%; bottom: 22%; right: 0; width: 8%; background: rgba(250,204,21,0.10); border-left: 3px dashed rgba(250,204,21,0.75); }
-    .safe-tag { position: absolute; font: 700 28px/1 monospace; color: #fecdd3; padding: 14px 20px; }
+    .safe-tag { position: absolute; font: 700 36px/1 monospace; color: #fecdd3; padding: 14px 20px; }
 
     .hud {
       display: flex; align-items: center; gap: 10px;
@@ -85,7 +96,7 @@
     textarea {
       width: 100%; min-height: 112px; background: #070b14; color: var(--text);
       border: 1px solid #334155; border-radius: 8px; padding: 8px;
-      font: 12px/1.45 "Noto Sans Telugu", ui-monospace, monospace; resize: vertical;
+      font: 12px/1.45 "Inter", ui-monospace, monospace; resize: vertical;
     }
     .note { font-size: 11px; color: var(--muted); line-height: 1.4; }
     .warn { color: #fde68a; }
@@ -129,12 +140,12 @@
     <div class="card">
       <h2>Live Script / Caption Editor</h2>
       <p class="note">Format: <code>start-end | text | accentWord</code></p>
-      <textarea id="script-editor">0-5 | Real-time timers break sync | sync
-5-10 | Every 2.5s shifts camera & prop | camera
-10-15 | Expressive host grounds the shot | host
-15-20 | Cutaway shows seekTo(t) clock | seekTo(t)
-20-25 | Dark science zoom reveals spring | spring
-25-30 | Verified -14 LUFS ready to ship | -14 LUFS</textarea>
+      <textarea id="script-editor">0-5 | Lightning is FIVE times hotter than the Sun! | FIVE
+5-10 | The Sun's surface is only about 10,000°F! | 10,000°F!
+10-15 | One bolt heats air up to 50,000°F! | 50,000°F!
+15-20 | Air resists giant current — and superheats! | resists
+20-25 | Skip trees — run into a safe room! | safe
+25-30 | Verified science fact — share with a friend! | share</textarea>
       <div class="btn-row">
         <button id="apply-script">Apply Captions</button>
         <button id="export-srt">Export .SRT</button>
@@ -143,7 +154,7 @@
 
     <div class="card">
       <h2>Voiceover &amp; Audio Routing</h2>
-      <p class="note warn">Browser SpeechSynthesis is preview-only. For real MP4 renders, run <code>scripts/build-voice-edge.py</code> with <code>edge-tts</code> (<code>te-IN-MohanNeural</code> or English).</p>
+      <p class="note warn">Browser SpeechSynthesis is preview-only. For real MP4 renders, run <code>scripts/build-voice-edge.py</code> with <code>edge-tts</code>.</p>
       <div class="btn-row">
         <label class="file-btn">Upload VO MP3/WAV<input id="vo-upload" type="file" accept="audio/*" /></label>
         <button id="preview-tts">TTS Preview</button>
@@ -157,7 +168,7 @@
         <button id="contact-sheet-btn" class="gold">Download 6×3 Sheet</button>
         <button id="record-btn" class="primary">Export WebM/MP4</button>
       </div>
-      <p id="export-status" class="note">Append <code>?render=1</code> for deterministic headless capture.</p>
+      <p id="export-status" class="note">Append <code>?render=1</code> for deterministic Playwright capture.</p>
     </div>
   </aside>
 
@@ -177,7 +188,7 @@
       } catch (_) { return false; }
     }
     window.__rendererMode = detectWebGLFallback() ? "canvas-2d-primary (webgl-available)" : "canvas-2d-fallback";
-    const ctx = canvas.getContext("2d");
+    const ctx = canvas.getContext("2d", { alpha: false });
 
     const safeOverlay = document.getElementById("safe-overlay");
     const scrubber = document.getElementById("scrubber");
@@ -193,14 +204,13 @@
     let sfxEnabled = true, lastBeatIdx = -1;
     let audioCtx = null, audioDest = null, voBuffer = null, voSource = null;
 
-    // 6 distinct scenes x 2.5s visual shifts = 12 dynamic beats across 30s
     let scenes = [
-      { id: 0, label: "Hook", start: 0, end: 5, bgTop: "#131C31", bgBot: "#2E1065", accent: "#FACC15", prop: "clock", camera: "punch_in", expr: "shocked", badge: "SCENE 1 · HOOK" },
-      { id: 1, label: "Stakes", start: 5, end: 10, bgTop: "#3B0A1E", bgBot: "#0F172A", accent: "#FB7185", prop: "gauge", camera: "pan_left", expr: "worried", badge: "SCENE 2 · STAKES" },
-      { id: 2, label: "Character", start: 10, end: 15, bgTop: "#083344", bgBot: "#0B0F19", accent: "#38BDF8", prop: "mic", camera: "tilt_up", expr: "happy", badge: "SCENE 3 · METHOD" },
-      { id: 3, label: "Cutaway", start: 15, end: 20, bgTop: "#0C1F38", bgBot: "#070B14", accent: "#38BDF8", prop: "gears", camera: "dolly_in", expr: "curious", badge: "SCENE 4 · X-RAY" },
-      { id: 4, label: "Science", start: 20, end: 25, bgTop: "#05070F", bgBot: "#090D16", accent: "#A78BFA", prop: "spring", camera: "slow_orbit", expr: "focused", badge: "SCENE 5 · SCIENCE" },
-      { id: 5, label: "Proof", start: 25, end: 30, bgTop: "#064E3B", bgBot: "#0B0F19", accent: "#34D399", prop: "trophy", camera: "pull_back", expr: "excited", badge: "SCENE 6 · PROOF" }
+      { id: 0, label: "Hook", start: 0, end: 5, badge: "SCIENCE FACT", sourceLabel: "Source: NOAA / NWS", bgTop: "#0B1026", bgBot: "#1E1B4B", accent: "#FACC15", world: "storm", prop: "lightning", camera: "punch_in", pose: "shocked_jump", expr: "shocked", heroStat: "5x HOTTER", heroLabel: "Lightning vs the Sun's surface", heroStatAlt: "50,000°F", heroLabelAlt: "Superheated air around a bolt" },
+      { id: 1, label: "Sun", start: 5, end: 10, badge: "THE SUN", sourceLabel: "Source: NOAA / NWS", bgTop: "#270B03", bgBot: "#7C2D12", accent: "#FB923C", world: "space_sun", prop: "sun", camera: "pan_left", pose: "thinking_point", expr: "curious", heroStat: "10,000°F", heroLabel: "Sun's surface temperature", heroStatAlt: "~5,500°C", heroLabelAlt: "Wait — is that really cooler?" },
+      { id: 2, label: "Compare", start: 10, end: 15, badge: "THE COMPARISON", sourceLabel: "Source: NOAA / NWS", bgTop: "#05192B", bgBot: "#0C4A6E", accent: "#38BDF8", world: "compare_lab", prop: "chart", camera: "tilt_up", pose: "excited_wide", expr: "excited", heroStat: "50,000°F", heroLabel: "Air heated by one bolt", heroStatAlt: "~27,760°C", heroLabelAlt: "Five times hotter than the Sun!" },
+      { id: 3, label: "Why", start: 15, end: 20, badge: "WHY SO HOT?", sourceLabel: "Air Resistance Physics", bgTop: "#170733", bgBot: "#3B0764", accent: "#C084FC", world: "plasma_channel", prop: "plasma", camera: "dolly_in", pose: "explaining_lean", expr: "focused", heroStat: "RESISTANCE", heroLabel: "Air fights massive electric current", heroStatAlt: "SUPERHEATED", heroLabelAlt: "Blocking current turns air to plasma!" },
+      { id: 4, label: "Safety", start: 20, end: 25, badge: "STORM SAFETY", sourceLabel: "Source: NOAA Safety Rule", bgTop: "#1F091A", bgBot: "#0F172A", accent: "#FB7185", world: "run_indoors", prop: "house", camera: "track_right", pose: "running_indoors", expr: "worried", heroStat: "GET INSIDE", heroLabel: "Skip trees — head for shelter", heroStatAlt: "STAY SAFE", heroLabelAlt: "Thunder means lightning is close!" },
+      { id: 5, label: "Proof", start: 25, end: 30, badge: "VERIFIED FACT", sourceLabel: "weather.gov / noaa.gov", bgTop: "#042F2E", bgBot: "#065F46", accent: "#34D399", world: "verified_dawn", prop: "shield", camera: "pull_back", pose: "happy_wave", expr: "happy", heroStat: "5x VERIFIED", heroLabel: "NOAA & NWS science proof", heroStatAlt: "SHARE THIS", heroLabelAlt: "Pass this real fact to a friend!" }
     ];
 
     let captions = [];
@@ -214,7 +224,6 @@
     }
     parseCaptions();
 
-    // External API so scripts/render-reel.mjs can inject script.json timed directly to audio
     window.loadProject = function(cfg) {
       if (!cfg) return;
       if (Number(cfg.duration) > 0) {
@@ -233,7 +242,7 @@
       return x - Math.floor(x);
     }
 
-    function springAt(t, omega = 20, zeta = 0.68) {
+    function springAt(t, omega = 18, zeta = 0.65) {
       if (t <= 0) return 0;
       if (zeta < 0.999) {
         const wd = omega * Math.sqrt(1 - zeta * zeta);
@@ -241,6 +250,10 @@
         return 1 - env * (Math.cos(wd * t) + ((zeta * omega) / wd) * Math.sin(wd * t));
       }
       return 1 - Math.exp(-omega * t) * (1 + omega * t);
+    }
+
+    function px(baseAt1080) {
+      return Math.max(Math.round(36 * (width / 1080)), Math.round(baseAt1080 * (width / 1080)));
     }
 
     function fitViewport() {
@@ -263,310 +276,551 @@
       }
     }
 
-    function drawBackgroundByScene(scene, t, subPhase) {
-      const grad = ctx.createLinearGradient(0, 0, width, height);
-      grad.addColorStop(0, subPhase === 1 ? scene.bgBot : scene.bgTop);
-      grad.addColorStop(1, subPhase === 1 ? scene.bgTop : scene.bgBot);
-      ctx.fillStyle = grad;
-      ctx.fillRect(-120, -120, width + 240, height + 240);
+    function drawLightningBolt(x1, y1, x2, y2, seed, coreWidth, glowColor, alpha) {
+      const segs = 12;
+      const pts = [{ x: x1, y: y1 }];
+      for (let i = 1; i < segs; i++) {
+        const u = i / segs;
+        const jitter = (seeded(seed * 17 + i * 31) - 0.5) * 145 * Math.sin(u * Math.PI);
+        pts.push({ x: x1 + (x2 - x1) * u + jitter, y: y1 + (y2 - y1) * u });
+      }
+      pts.push({ x: x2, y: y2 });
 
-      // Unique subtle architectural pattern per scene so every scene feels distinct
       ctx.save();
-      if (scene.prop === "gears" || scene.prop === "spring") {
-        // Drafting blueprint grid
-        ctx.strokeStyle = "rgba(56, 189, 248, 0.11)";
-        ctx.lineWidth = 2;
-        const step = width / 12;
-        for (let x = 0; x <= width; x += step) {
-          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, height); ctx.stroke();
-        }
-        for (let y = 0; y <= height; y += step) {
-          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(width, y); ctx.stroke();
-        }
-      } else if (scene.prop === "gauge") {
-        // Diagonal warning stripes faintly behind stage
-        ctx.fillStyle = "rgba(251, 113, 133, 0.06)";
-        for (let i = -height; i < width + height; i += 140) {
-          ctx.beginPath();
-          ctx.moveTo(i, 0); ctx.lineTo(i + 48, 0);
-          ctx.lineTo(i - height * 0.4 + 48, height); ctx.lineTo(i - height * 0.4, height);
-          ctx.closePath(); ctx.fill();
-        }
-      } else if (scene.prop === "trophy") {
-        // Concentric radiant proof halos
-        for (let r = 1; r <= 4; r++) {
-          ctx.strokeStyle = `rgba(52, 211, 153, ${0.22 - r * 0.04})`;
-          ctx.lineWidth = 4;
-          ctx.beginPath();
-          ctx.arc(width * 0.5, height * 0.44, width * (0.14 * r) + Math.sin(t * 2 + r) * 14, 0, Math.PI * 2);
-          ctx.stroke();
-        }
-      } else {
-        // Warm studio horizon arc + floor deck
-        ctx.fillStyle = "rgba(255, 255, 255, 0.04)";
-        ctx.fillRect(0, height * 0.62, width, height * 0.45);
-        ctx.strokeStyle = scene.accent + "33";
-        ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.moveTo(0, height * 0.62); ctx.lineTo(width, height * 0.62); ctx.stroke();
+      ctx.globalAlpha = alpha;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      // Outer plasma glow
+      ctx.strokeStyle = glowColor;
+      ctx.lineWidth = coreWidth * 4.2;
+      ctx.beginPath();
+      pts.forEach((p, idx) => idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+      ctx.stroke();
+      // Mid yellow bolt
+      ctx.strokeStyle = "#FACC15";
+      ctx.lineWidth = coreWidth * 2.0;
+      ctx.stroke();
+      // White hot core
+      ctx.strokeStyle = "#FFFFFF";
+      ctx.lineWidth = coreWidth;
+      ctx.stroke();
+
+      // Secondary fork branches
+      for (let b = 3; b <= 8; b += 2) {
+        const bp = pts[b];
+        if (!bp) continue;
+        const dir = b % 4 === 3 ? -1 : 1;
+        ctx.strokeStyle = "#FEF08A";
+        ctx.lineWidth = coreWidth * 0.7;
+        ctx.beginPath();
+        ctx.moveTo(bp.x, bp.y);
+        ctx.lineTo(bp.x + dir * (60 + seeded(seed + b) * 55), bp.y + 85);
+        ctx.lineTo(bp.x + dir * (95 + seeded(seed + b * 2) * 70), bp.y + 165);
+        ctx.stroke();
       }
       ctx.restore();
-
-      // Motivating upper-left key light glow
-      const gx = width * (subPhase === 0 ? 0.24 : 0.72);
-      const key = ctx.createRadialGradient(gx, height * 0.19, 10, gx, height * 0.19, width * 0.85);
-      key.addColorStop(0, scene.accent + "40");
-      key.addColorStop(1, "rgba(0,0,0,0)");
-      ctx.fillStyle = key;
-      ctx.fillRect(0, 0, width, height);
-
-      // Seeded dust motes (capped at 45 for Intel Iris Xe)
-      for (let i = 0; i < 42; i++) {
-        const px = seeded(i * 3 + 1 + scene.id) * width;
-        const py = ((seeded(i * 3 + 2) * height) - t * (30 + seeded(i) * 42) + height * 6) % height;
-        const r = 2 + seeded(i * 5) * 4.5;
-        ctx.fillStyle = i % 4 === 0 ? scene.accent + "88" : "rgba(255,255,255,0.20)";
-        ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2); ctx.fill();
-      }
     }
 
-    function drawProp(scene, t, localT, px, py, scale) {
+    function drawCloudBank(yBase, color, seedOffset, t) {
       ctx.save();
-      ctx.translate(px, py);
-      const pop = springAt(localT, 18, 0.62);
-      ctx.scale(scale * (0.7 + 0.3 * pop), scale * (0.7 + 0.3 * pop));
-
-      if (scene.prop === "clock") {
-        // Giant spinning clock prop
-        ctx.fillStyle = "#1E293B"; ctx.strokeStyle = scene.accent; ctx.lineWidth = 10;
-        ctx.beginPath(); ctx.arc(0, 0, 120, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        for (let i = 0; i < 12; i++) {
-          const a = (i / 12) * Math.PI * 2;
-          ctx.fillStyle = i % 3 === 0 ? scene.accent : "#94A3B8";
-          ctx.beginPath(); ctx.arc(Math.cos(a) * 94, Math.sin(a) * 94, i % 3 === 0 ? 7 : 4, 0, Math.PI * 2); ctx.fill();
-        }
-        ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = 10; ctx.lineCap = "round";
-        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(t * 4.5) * 78, Math.sin(t * 4.5) * 78); ctx.stroke();
-        ctx.strokeStyle = scene.accent; ctx.lineWidth = 7;
-        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(t * 1.1) * 52, Math.sin(t * 1.1) * 52); ctx.stroke();
-      } else if (scene.prop === "gauge") {
-        // Warning meter / thermometer gauge
-        ctx.fillStyle = "#111827"; ctx.strokeStyle = "#475569"; ctx.lineWidth = 8;
-        roundRect(-120, -45, 240, 90, 45); ctx.fill(); ctx.stroke();
-        const fill = 0.25 + 0.65 * Math.abs(Math.sin(t * 1.9));
-        ctx.fillStyle = fill > 0.7 ? "#F43F5E" : "#FACC15";
-        roundRect(-108, -33, 216 * fill, 66, 33); ctx.fill();
-        ctx.fillStyle = "#FFF"; ctx.font = "800 32px monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-        ctx.fillText(Math.round(fill * 100) + "% DRIFT", 0, 2);
-      } else if (scene.prop === "mic") {
-        // Broadcast mic / sound wave prop
-        ctx.fillStyle = "#1E293B"; ctx.strokeStyle = scene.accent; ctx.lineWidth = 8;
-        roundRect(-42, -96, 84, 130, 42); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = "#334155"; ctx.fillRect(-10, 34, 20, 62);
-        roundRect(-55, 92, 110, 18, 9); ctx.fill();
-        for (let b = -3; b <= 3; b++) {
-          const bh = 22 + Math.abs(Math.sin(t * 8 + b * 0.9)) * 58;
-          ctx.fillStyle = scene.accent;
-          roundRect(b * 26 - 6 + (b < 0 ? -70 : b > 0 ? 70 : 0), -30 - bh / 2, 12, bh, 6);
-          if (b !== 0) ctx.fill();
-        }
-      } else if (scene.prop === "gears") {
-        // Dual interlocking cutaway gears
-        [[-52, -24, 62, 1], [58, 42, 48, -1.25]].forEach(([gx, gy, gr, dir]) => {
-          ctx.save(); ctx.translate(gx, gy); ctx.rotate(t * 1.8 * dir);
-          ctx.fillStyle = dir > 0 ? "#0284C7" : "#FACC15";
-          for (let k = 0; k < 8; k++) {
-            ctx.rotate(Math.PI / 4);
-            ctx.fillRect(-12, -gr - 14, 24, 26);
-          }
-          ctx.beginPath(); ctx.arc(0, 0, gr, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = "#0B0F19"; ctx.beginPath(); ctx.arc(0, 0, gr * 0.42, 0, Math.PI * 2); ctx.fill();
-          ctx.restore();
-        });
-      } else if (scene.prop === "spring") {
-        // Animated closed-form spring curve card
-        ctx.fillStyle = "#0B1120"; ctx.strokeStyle = scene.accent; ctx.lineWidth = 6;
-        roundRect(-140, -100, 280, 200, 24); ctx.fill(); ctx.stroke();
-        ctx.strokeStyle = "#38BDF8"; ctx.lineWidth = 8; ctx.beginPath();
-        for (let i = 0; i <= 40; i++) {
-          const u = i / 40;
-          const v = springAt(u * 1.3, 18, 0.48);
-          const x = -112 + u * 224, y = 62 - v * 110;
-          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        }
-        ctx.stroke();
-        const dotU = (localT % 1.4) / 1.4;
-        const dotV = springAt(dotU * 1.3, 18, 0.48);
-        ctx.fillStyle = "#FACC15";
-        ctx.beginPath(); ctx.arc(-112 + dotU * 224, 62 - dotV * 110, 12, 0, Math.PI * 2); ctx.fill();
-      } else if (scene.prop === "lightning") {
-        // Superheated lightning bolt + glow halo
-        ctx.fillStyle = "rgba(250, 204, 21, 0.18)";
-        ctx.beginPath(); ctx.arc(0, 0, 128 + Math.sin(t * 9) * 14, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = "#FACC15"; ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = 8; ctx.lineJoin = "round";
+      ctx.fillStyle = color;
+      for (let i = -1; i < 9; i++) {
+        const drift = Math.sin(t * 0.5 + i + seedOffset) * 18;
+        const cx = i * 165 + drift;
+        const r = 105 + seeded(i + seedOffset) * 55;
         ctx.beginPath();
-        ctx.moveTo(22, -130); ctx.lineTo(-48, 8); ctx.lineTo(6, 8);
-        ctx.lineTo(-28, 130); ctx.lineTo(62, -18); ctx.lineTo(8, -18);
-        ctx.closePath(); ctx.fill(); ctx.stroke();
-      } else if (scene.prop === "sun") {
-        // Sun comparison disk + rays
-        ctx.save(); ctx.rotate(t * 0.45);
-        ctx.strokeStyle = "#FB923C"; ctx.lineWidth = 10; ctx.lineCap = "round";
-        for (let i = 0; i < 12; i++) {
-          const a = (i / 12) * Math.PI * 2;
+        ctx.arc(cx, yBase + (i % 2) * 24, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.fillRect(-100, -100, width + 200, yBase + 115);
+      ctx.restore();
+    }
+
+    // 6 distinct full-bleed animated worlds
+    function drawWorld(scene, t, localT, sceneDur, subPhase) {
+      const world = scene.world || scene.prop || "storm";
+      const s = width / 1080;
+
+      // Base sky gradient
+      const grad = ctx.createLinearGradient(0, 0, 0, height);
+      grad.addColorStop(0, scene.bgTop || "#0B1026");
+      grad.addColorStop(1, scene.bgBot || "#1E1B4B");
+      ctx.fillStyle = grad;
+      ctx.fillRect(-140, -140, width + 280, height + 280);
+
+      if (world === "storm" || world === "lightning") {
+        // Periodic bright lightning flash illuminating the clouds & sky
+        const pulse = Math.abs(Math.sin(localT * 3.1 + 0.6));
+        const flash = pulse > 0.72 ? (pulse - 0.72) / 0.28 : (subPhase === 1 ? 0.35 : 0.12);
+        const skyFlash = ctx.createRadialGradient(width * 0.70, height * 0.42, 40 * s, width * 0.70, height * 0.42, width * 0.9);
+        skyFlash.addColorStop(0, `rgba(250, 204, 21, ${0.46 * flash})`);
+        skyFlash.addColorStop(0.5, `rgba(56, 189, 248, ${0.24 * flash})`);
+        skyFlash.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = skyFlash;
+        ctx.fillRect(0, 0, width, height);
+
+        // Rolling storm clouds
+        drawCloudBank(height * 0.08, "#1E293B", 3, t);
+        drawCloudBank(height * 0.11, "#0F172A", 11, t * 1.3);
+
+        // Distant hills + storm ground plane
+        ctx.fillStyle = "#111827";
+        ctx.beginPath();
+        ctx.moveTo(0, height * 0.62);
+        ctx.quadraticCurveTo(width * 0.28, height * 0.54, width * 0.58, height * 0.61);
+        ctx.quadraticCurveTo(width * 0.84, height * 0.55, width, height * 0.61);
+        ctx.lineTo(width, height); ctx.lineTo(0, height); ctx.closePath(); ctx.fill();
+
+        ctx.fillStyle = "#0F172A";
+        ctx.fillRect(0, height * 0.635, width, height * 0.40);
+
+        // Slanted driving rain streaks (capped at 48 for performance)
+        ctx.strokeStyle = "rgba(186, 230, 253, 0.30)";
+        ctx.lineWidth = 3 * s;
+        for (let i = 0; i < 48; i++) {
+          const rx = ((seeded(i * 7) * width * 1.4) - t * 240 * s + width * 4) % (width * 1.2) - width * 0.1;
+          const ry = ((seeded(i * 11) * height) + t * 980 * s) % height;
+          ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx - 26 * s, ry + 72 * s); ctx.stroke();
+        }
+
+        // Main jagged lightning strike hitting right side (always visible, pulsing hard!)
+        const strikeX = width * (subPhase === 0 ? 0.76 : 0.72);
+        const seedIdx = Math.floor(localT * 4) + 1;
+        drawLightningBolt(strikeX + 40 * s, height * 0.08, strikeX, height * 0.64, seedIdx, 10 * s, "rgba(250, 204, 21, 0.45)", 0.92);
+        // Ground impact glow + shockwave ring
+        const imp = ctx.createRadialGradient(strikeX, height * 0.64, 8 * s, strikeX, height * 0.64, 190 * s);
+        imp.addColorStop(0, "rgba(255,255,255,0.95)");
+        imp.addColorStop(0.35, "rgba(250,204,21,0.55)");
+        imp.addColorStop(1, "rgba(250,204,21,0)");
+        ctx.fillStyle = imp;
+        ctx.beginPath(); ctx.arc(strikeX, height * 0.64, 190 * s, 0, Math.PI * 2); ctx.fill();
+
+        const ringR = ((localT * 1.8) % 1) * 190 * s + 30 * s;
+        ctx.strokeStyle = `rgba(250, 204, 21, ${1 - ((localT * 1.8) % 1)})`;
+        ctx.lineWidth = 6 * s;
+        ctx.beginPath(); ctx.ellipse(strikeX, height * 0.645, ringR, ringR * 0.25, 0, 0, Math.PI * 2); ctx.stroke();
+
+      } else if (world === "space_sun" || world === "sun") {
+        // Twinkling starfield
+        for (let i = 0; i < 48; i++) {
+          const sx = seeded(i * 19) * width;
+          const sy = seeded(i * 23) * height * 0.78;
+          const tw = 0.45 + 0.55 * Math.sin(t * 3 + i * 1.7);
+          ctx.fillStyle = `rgba(255, 247, 237, ${tw * 0.8})`;
+          ctx.beginPath(); ctx.arc(sx, sy, (2 + seeded(i) * 3.5) * s, 0, Math.PI * 2); ctx.fill();
+        }
+
+        // Giant fiery Sun globe filling upper-right midground
+        const sunX = width * (subPhase === 0 ? 0.74 : 0.69);
+        const sunY = height * (subPhase === 0 ? 0.455 : 0.44);
+        const sunR = 175 * s;
+
+        const corona = ctx.createRadialGradient(sunX, sunY, sunR * 0.6, sunX, sunY, sunR * 2.1);
+        corona.addColorStop(0, "rgba(254, 240, 138, 0.72)");
+        corona.addColorStop(0.42, "rgba(249, 115, 22, 0.36)");
+        corona.addColorStop(1, "rgba(234, 88, 12, 0)");
+        ctx.fillStyle = corona;
+        ctx.beginPath(); ctx.arc(sunX, sunY, sunR * 2.1, 0, Math.PI * 2); ctx.fill();
+
+        // Rotating corona rays
+        ctx.save(); ctx.translate(sunX, sunY); ctx.rotate(t * 0.28);
+        for (let i = 0; i < 16; i++) {
+          const a = (i / 16) * Math.PI * 2;
+          const len = (210 + Math.sin(t * 3 + i) * 28) * s;
+          ctx.strokeStyle = i % 2 === 0 ? "rgba(253, 224, 71, 0.75)" : "rgba(251, 146, 60, 0.55)";
+          ctx.lineWidth = 10 * s; ctx.lineCap = "round";
           ctx.beginPath();
-          ctx.moveTo(Math.cos(a) * 102, Math.sin(a) * 102);
-          ctx.lineTo(Math.cos(a) * 134, Math.sin(a) * 134);
+          ctx.moveTo(Math.cos(a) * (sunR + 12 * s), Math.sin(a) * (sunR + 12 * s));
+          ctx.lineTo(Math.cos(a) * len, Math.sin(a) * len);
           ctx.stroke();
         }
         ctx.restore();
-        const sg = ctx.createRadialGradient(-20, -20, 12, 0, 0, 92);
-        sg.addColorStop(0, "#FEF08A"); sg.addColorStop(0.65, "#F97316"); sg.addColorStop(1, "#EA580C");
+
+        // Sun body + solar flare arcs
+        const sg = ctx.createRadialGradient(sunX - 42 * s, sunY - 42 * s, 18 * s, sunX, sunY, sunR);
+        sg.addColorStop(0, "#FEF9C3");
+        sg.addColorStop(0.55, "#F97316");
+        sg.addColorStop(1, "#B91C1C");
         ctx.fillStyle = sg;
-        ctx.beginPath(); ctx.arc(0, 0, 88, 0, Math.PI * 2); ctx.fill();
-      } else if (scene.prop === "chart") {
-        // 5x comparative temperature bar card (Sun vs Lightning)
-        ctx.fillStyle = "#0F172A"; ctx.strokeStyle = scene.accent; ctx.lineWidth = 6;
-        roundRect(-140, -110, 280, 220, 24); ctx.fill(); ctx.stroke();
-        const sunH = 32, boltH = 148 * Math.min(1, springAt(localT * 1.1, 14, 0.72));
-        ctx.fillStyle = "#FB923C"; roundRect(-88, 66 - sunH, 68, sunH, 10); ctx.fill();
-        ctx.fillStyle = "#FACC15"; roundRect(20, 66 - boltH, 68, boltH, 10); ctx.fill();
-        ctx.fillStyle = "#E2E8F0"; ctx.font = "800 22px monospace"; ctx.textAlign = "center";
-        ctx.fillText("1x", -54, 90); ctx.fillText("5x", 54, 90);
-      } else if (scene.prop === "shield") {
-        // Verified science source badge
-        ctx.fillStyle = "#064E3B"; ctx.strokeStyle = "#34D399"; ctx.lineWidth = 9;
+        ctx.beginPath(); ctx.arc(sunX, sunY, sunR, 0, Math.PI * 2); ctx.fill();
+
+        // Rocky lunar/horizon deck for character to stand on
+        ctx.fillStyle = "#3B1308";
+        ctx.fillRect(0, height * 0.64, width, height * 0.36);
+        ctx.strokeStyle = "#FB923C";
+        ctx.lineWidth = 5 * s;
+        ctx.beginPath(); ctx.moveTo(0, height * 0.64); ctx.lineTo(width, height * 0.64); ctx.stroke();
+
+      } else if (world === "compare_lab" || world === "chart") {
+        // Drafting grid backdrop
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.14)";
+        ctx.lineWidth = 2 * s;
+        for (let x = 0; x <= width; x += 90 * s) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, height); ctx.stroke(); }
+        for (let y = 0; y <= height * 0.64; y += 90 * s) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(width, y); ctx.stroke(); }
+
+        // Lab floor deck
+        ctx.fillStyle = "#082032";
+        ctx.fillRect(0, height * 0.64, width, height * 0.36);
+        ctx.strokeStyle = "#38BDF8"; ctx.lineWidth = 5 * s;
+        ctx.beginPath(); ctx.moveTo(0, height * 0.64); ctx.lineTo(width, height * 0.64); ctx.stroke();
+
+        // Giant 1x vs 5x vertical temperature bars on right side (strictly below hero card!)
+        const baseY = height * 0.652;
+        const barW = 122 * s;
+        const sunX = width * 0.56, boltX = width * 0.74;
+        const grow = Math.min(1, springAt(localT * 1.1 + 0.15, 11, 0.68));
+        const sunH = 68 * s;
+        const boltH = 338 * s * (0.30 + 0.70 * grow);
+
+        // 1x Sun bar
+        ctx.fillStyle = "#EA580C";
+        roundRect(sunX, baseY - sunH, barW, sunH, 18 * s); ctx.fill();
+        ctx.strokeStyle = "#FDBA74"; ctx.lineWidth = 5 * s; ctx.stroke();
+
+        // 5x Lightning bar with glowing plasma gradient
+        const bg = ctx.createLinearGradient(boltX, baseY - boltH, boltX, baseY);
+        bg.addColorStop(0, "#FEF08A"); bg.addColorStop(0.35, "#FACC15"); bg.addColorStop(1, "#0284C7");
+        ctx.fillStyle = bg;
+        roundRect(boltX, baseY - boltH, barW, boltH, 22 * s); ctx.fill();
+        ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = 6 * s; ctx.stroke();
+
+        // Crisp high-contrast bar labels strictly >= 36px (never hidden behind sparks!)
+        ctx.font = `900 ${px(38)}px "Space Grotesk", "Inter", sans-serif`;
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillStyle = "#FFF7ED";
+        ctx.fillText("1x", sunX + barW / 2, baseY - sunH / 2 + 2 * s);
+        ctx.fillStyle = "#0B0F19";
+        ctx.fillText("5x", boltX + barW / 2, baseY - boltH + 44 * s);
+
+        // Small electric crackle sparks above the 5x bar
+        if (localT > 0.5) {
+          drawLightningBolt(boltX + barW / 2 + 22 * s, baseY - boltH - 86 * s, boltX + barW / 2, baseY - boltH + 4 * s, Math.floor(t * 7), 4.5 * s, "rgba(250,204,21,0.5)", 0.85);
+        }
+
+      } else if (world === "plasma_channel" || world === "plasma") {
+        // High-voltage glowing air-resistance tunnel on right half
+        ctx.fillStyle = "#1E0A3C";
+        ctx.fillRect(0, height * 0.655, width, height * 0.35);
+
+        const tubeX = width * 0.55, tubeW = 370 * s, tubeY = height * 0.415, tubeH = 270 * s;
+        ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
+        roundRect(tubeX, tubeY, tubeW, tubeH, 42 * s); ctx.fill();
+        ctx.strokeStyle = "#C084FC"; ctx.lineWidth = 6 * s; ctx.stroke();
+
+        // Swirling air molecules turning orange/white-hot as current rips through
+        const midY = tubeY + tubeH / 2;
+        for (let i = 0; i < 24; i++) {
+          const ang = t * (2.2 + seeded(i) * 2.5) + i * 0.9;
+          const mx = tubeX + 34 * s + seeded(i * 5) * (tubeW - 68 * s) + Math.sin(ang) * 14 * s;
+          const my = tubeY + 38 * s + seeded(i * 13) * (tubeH - 76 * s) + Math.cos(ang * 1.3) * 12 * s;
+          const heat = Math.abs(my - midY) < 62 * s ? 1 : 0;
+          ctx.fillStyle = heat ? (i % 2 === 0 ? "#FEF08A" : "#FB923C") : "#38BDF8";
+          ctx.beginPath(); ctx.arc(mx, my, (heat ? 13 : 9) * s, 0, Math.PI * 2); ctx.fill();
+        }
+        // Electric current smashing horizontally through the molecules
+        drawLightningBolt(tubeX + 8 * s, midY, tubeX + tubeW - 8 * s, midY, Math.floor(t * 8) + 5, 7 * s, "rgba(192,132,252,0.55)", 0.95);
+
+        ctx.strokeStyle = "#C084FC"; ctx.lineWidth = 5 * s;
+        ctx.beginPath(); ctx.moveTo(0, height * 0.655); ctx.lineTo(width, height * 0.655); ctx.stroke();
+
+      } else if (world === "run_indoors" || world === "house") {
+        // Stormy twilight clouds + slanting rain
+        drawCloudBank(height * 0.08, "#1F122D", 21, t);
+        ctx.strokeStyle = "rgba(226, 232, 240, 0.25)";
+        ctx.lineWidth = 3 * s;
+        for (let i = 0; i < 38; i++) {
+          const rx = ((seeded(i * 13) * width * 1.3) - t * 210 * s + width * 3) % width;
+          const ry = ((seeded(i * 17) * height) + t * 880 * s) % height;
+          ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx - 22 * s, ry + 64 * s); ctx.stroke();
+        }
+
+        // Wet stormy road
+        ctx.fillStyle = "#1E293B";
+        ctx.fillRect(0, height * 0.655, width, height * 0.345);
+        ctx.fillStyle = "#334155";
+        ctx.fillRect(0, height * 0.655, width, 12 * s);
+
+        // Dangerous swaying tree on far LEFT with clear red X warning
+        const tx = width * 0.13, ty = height * 0.655;
+        const sway = Math.sin(t * 4) * 12 * s;
+        ctx.strokeStyle = "#451A03"; ctx.lineWidth = 26 * s; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(tx + sway * 0.4, ty - 165 * s); ctx.stroke();
+        ctx.fillStyle = "#14532D";
+        ctx.beginPath(); ctx.arc(tx + sway, ty - 210 * s, 82 * s, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(tx - 46 * s + sway, ty - 170 * s, 58 * s, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(tx + 46 * s + sway, ty - 175 * s, 56 * s, 0, Math.PI * 2); ctx.fill();
+        // Danger X ring over tree
+        ctx.strokeStyle = "rgba(251, 113, 133, 0.92)"; ctx.lineWidth = 10 * s;
+        ctx.beginPath(); ctx.arc(tx + sway, ty - 205 * s, 60 * s, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(tx - 26 * s + sway, ty - 231 * s); ctx.lineTo(tx + 26 * s + sway, ty - 179 * s); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(tx + 26 * s + sway, ty - 231 * s); ctx.lineTo(tx - 26 * s + sway, ty - 179 * s); ctx.stroke();
+
+        // Warm SAFE house on RIGHT with glowing yellow open doorway
+        const hx = width * 0.63, hy = height * 0.455, hw = 345 * s, hh = height * 0.20;
+        const doorGlow = ctx.createRadialGradient(hx + hw * 0.34, hy + hh * 0.72, 18 * s, hx + hw * 0.34, hy + hh * 0.72, 220 * s);
+        doorGlow.addColorStop(0, "rgba(254, 240, 138, 0.48)");
+        doorGlow.addColorStop(1, "rgba(254, 240, 138, 0)");
+        ctx.fillStyle = doorGlow;
+        ctx.beginPath(); ctx.arc(hx + hw * 0.34, hy + hh * 0.72, 220 * s, 0, Math.PI * 2); ctx.fill();
+
+        // House body
+        ctx.fillStyle = "#334155";
+        roundRect(hx, hy, hw, hh, 16 * s); ctx.fill();
+        ctx.strokeStyle = "#94A3B8"; ctx.lineWidth = 6 * s; ctx.stroke();
+        // Pitched roof
+        ctx.fillStyle = "#881337";
         ctx.beginPath();
-        ctx.moveTo(0, -118); ctx.lineTo(98, -78); ctx.lineTo(84, 34); ctx.lineTo(0, 118);
-        ctx.lineTo(-84, 34); ctx.lineTo(-98, -78); ctx.closePath();
-        ctx.fill(); ctx.stroke();
-        ctx.strokeStyle = "#FACC15"; ctx.lineWidth = 12; ctx.lineCap = "round"; ctx.lineJoin = "round";
-        ctx.beginPath(); ctx.moveTo(-36, 4); ctx.lineTo(-6, 36); ctx.lineTo(44, -28); ctx.stroke();
+        ctx.moveTo(hx - 24 * s, hy + 16 * s);
+        ctx.lineTo(hx + hw / 2, hy - 96 * s);
+        ctx.lineTo(hx + hw + 24 * s, hy + 16 * s);
+        ctx.closePath(); ctx.fill();
+        // Warm glowing doorway
+        ctx.fillStyle = "#FEF08A";
+        roundRect(hx + 66 * s, hy + hh - 175 * s, 98 * s, 175 * s, 14 * s); ctx.fill();
+        // Cozy lit window
+        ctx.fillStyle = "#FDE047";
+        roundRect(hx + 206 * s, hy + 62 * s, 90 * s, 90 * s, 10 * s); ctx.fill();
+        ctx.strokeStyle = "#334155"; ctx.lineWidth = 6 * s;
+        ctx.beginPath(); ctx.moveTo(hx + 251 * s, hy + 62 * s); ctx.lineTo(hx + 251 * s, hy + 152 * s); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(hx + 206 * s, hy + 107 * s); ctx.lineTo(hx + 296 * s, hy + 107 * s); ctx.stroke();
+
+        // Subtle distant lightning behind clouds
+        if (Math.sin(t * 2.7) > 0.3) {
+          drawLightningBolt(width * 0.10, height * 0.08, width * 0.13, height * 0.38, Math.floor(t * 5), 4.5 * s, "rgba(251,113,133,0.35)", 0.42);
+        }
+
       } else {
-        // Verified proof monolith / badge
-        ctx.fillStyle = "#064E3B"; ctx.strokeStyle = "#34D399"; ctx.lineWidth = 9;
-        roundRect(-130, -110, 260, 220, 32); ctx.fill(); ctx.stroke();
-        ctx.strokeStyle = "#FACC15"; ctx.lineWidth = 14; ctx.lineCap = "round"; ctx.lineJoin = "round";
-        ctx.beginPath(); ctx.moveTo(-48, 0); ctx.lineTo(-10, 40); ctx.lineTo(58, -42); ctx.stroke();
-        ctx.fillStyle = "#FFFFFF"; ctx.font = "900 30px monospace"; ctx.textAlign = "center";
-        ctx.fillText("-14 LUFS", 0, 82);
+        // Verified Dawn — calm emerald clearing sky with radiant sunbeams + NOAA proof shield
+        const bx = width * 0.72, by = height * 0.45;
+        ctx.save(); ctx.translate(bx, by); ctx.rotate(t * 0.18);
+        for (let i = 0; i < 12; i++) {
+          ctx.rotate((Math.PI * 2) / 12);
+          ctx.fillStyle = "rgba(52, 211, 153, 0.12)";
+          ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-42 * s, -480 * s); ctx.lineTo(42 * s, -480 * s); ctx.closePath(); ctx.fill();
+        }
+        ctx.restore();
+
+        // Calm rolling hills
+        ctx.fillStyle = "#064E3B";
+        ctx.beginPath(); ctx.moveTo(0, height * 0.62);
+        ctx.quadraticCurveTo(width * 0.30, height * 0.56, width * 0.65, height * 0.62);
+        ctx.quadraticCurveTo(width * 0.88, height * 0.57, width, height * 0.61);
+        ctx.lineTo(width, height); ctx.lineTo(0, height); ctx.closePath(); ctx.fill();
+
+        // Glowing verified shield emblem
+        const pop = springAt(localT, 14, 0.62);
+        ctx.save();
+        ctx.translate(bx, by);
+        ctx.scale(0.85 + 0.18 * pop, 0.85 + 0.18 * pop);
+        ctx.fillStyle = "#065F46"; ctx.strokeStyle = "#34D399"; ctx.lineWidth = 14 * s;
+        ctx.beginPath();
+        ctx.moveTo(0, -155 * s); ctx.lineTo(135 * s, -102 * s); ctx.lineTo(116 * s, 44 * s);
+        ctx.lineTo(0, 156 * s); ctx.lineTo(-116 * s, 44 * s); ctx.lineTo(-135 * s, -102 * s);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        // Animated checkmark
+        ctx.strokeStyle = "#FACC15"; ctx.lineWidth = 22 * s; ctx.lineCap = "round"; ctx.lineJoin = "round";
+        ctx.beginPath(); ctx.moveTo(-54 * s, 6 * s); ctx.lineTo(-12 * s, 50 * s); ctx.lineTo(62 * s, -44 * s); ctx.stroke();
+        ctx.restore();
+
+        // Celebratory sparkles
+        for (let i = 0; i < 20; i++) {
+          const sx = seeded(i * 29) * width;
+          const sy = ((seeded(i * 37) * height * 0.58) - t * 38 * s + height) % (height * 0.62);
+          ctx.fillStyle = i % 2 === 0 ? "#FACC15" : "#6EE7B7";
+          ctx.beginPath(); ctx.arc(sx, sy, (4 + seeded(i) * 6) * s, 0, Math.PI * 2); ctx.fill();
+        }
       }
-      ctx.restore();
     }
 
-    // Articulated flat-paint locked-3d character with face, arms, legs, and expressions
+    // BIG expressive articulated character (1.18x scale, clear below hero card, distinct poses!)
     function drawCharacter(cx, floorY, t, localT, scene, subPhase) {
-      const bounce = Math.abs(Math.sin(t * 3.1)) * (scene.expr === "excited" ? 26 : 10);
-      const enter = springAt(localT, 16, 0.65);
-      const lean = subPhase === 0 ? -0.05 : 0.05;
-      const bodyY = floorY - 210 - bounce + (1 - enter) * 60;
+      const s = (width / 1080) * 1.18;
+      const pose = scene.pose || "happy_wave";
+      const expr = scene.expr || "happy";
 
-      // Grounded violet contact shadow pool (never muddy black)
-      const shadowScale = 1 - bounce / 160;
-      const sg = ctx.createRadialGradient(cx, floorY + 8, 12, cx, floorY + 8, 150 * shadowScale);
-      sg.addColorStop(0, "rgba(46, 26, 91, 0.72)");
-      sg.addColorStop(1, "rgba(46, 26, 91, 0)");
-      ctx.save(); ctx.translate(cx, floorY + 8); ctx.scale(1, 0.24);
-      ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(0, 0, 150 * shadowScale, 0, Math.PI * 2); ctx.fill();
+      let jumpY = 0;
+      let lean = 0;
+      let lLeg = -0.08, rLeg = 0.08;
+      let lArm = -0.65, rArm = 0.65;
+      let lBend = -0.25, rBend = 0.25;
+
+      if (pose === "shocked_jump") {
+        jumpY = 30 + Math.abs(Math.sin(t * 7)) * 22;
+        lean = Math.sin(t * 5) * 0.06;
+        lLeg = -0.32; rLeg = 0.32;
+        lArm = -2.42 + Math.sin(t * 9) * 0.14;
+        rArm = -0.72 + Math.cos(t * 9) * 0.14;
+        lBend = -0.35; rBend = 0.35;
+      } else if (pose === "thinking_point") {
+        jumpY = Math.abs(Math.sin(t * 2.5)) * 7;
+        lean = -0.04;
+        lArm = -0.25; lBend = -1.65;
+        rArm = -0.78 + Math.sin(t * 3) * 0.07; rBend = -0.35;
+      } else if (pose === "excited_wide") {
+        jumpY = Math.abs(Math.sin(t * 5.2)) * 22;
+        lean = -0.03;
+        lLeg = -0.24; rLeg = 0.24;
+        lArm = -2.1 + Math.sin(t * 6) * 0.2;
+        rArm = -1.04 + Math.cos(t * 6) * 0.2;
+      } else if (pose === "explaining_lean") {
+        jumpY = Math.abs(Math.sin(t * 3)) * 8;
+        lean = 0.09;
+        lArm = 0.45; lBend = -0.5;
+        rArm = -0.55 + Math.sin(t * 4) * 0.12; rBend = -0.82;
+      } else if (pose === "running_indoors") {
+        const stride = Math.sin(t * 11);
+        jumpY = Math.abs(stride) * 24;
+        lean = 0.22;
+        lLeg = stride * 0.68;
+        rLeg = -stride * 0.68;
+        lArm = -stride * 0.78 + 0.1; lBend = -0.88;
+        rArm = stride * 0.78 - 0.1; rBend = -0.88;
+      } else {
+        // happy_wave
+        jumpY = Math.abs(Math.sin(t * 3.2)) * 12;
+        lean = -0.04;
+        lArm = -0.15; lBend = -1.1;
+        rArm = -1.45 + Math.sin(t * 8) * 0.28; rBend = -0.75;
+      }
+
+      const bodyY = floorY - 210 * s - jumpY * s;
+
+      // Grounded shadow pool beneath feet
+      const shadowScale = Math.max(0.55, 1 - jumpY / 160);
+      const sg = ctx.createRadialGradient(cx, floorY + 8 * s, 10 * s, cx, floorY + 8 * s, 125 * s * shadowScale);
+      sg.addColorStop(0, "rgba(15, 23, 42, 0.72)");
+      sg.addColorStop(1, "rgba(15, 23, 42, 0)");
+      ctx.save(); ctx.translate(cx, floorY + 8 * s); ctx.scale(1, 0.24);
+      ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(0, 0, 125 * s * shadowScale, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
+
+      // Speed dust puffs when running indoors!
+      if (pose === "running_indoors") {
+        for (let d = 0; d < 3; d++) {
+          const du = ((t * 3 + d * 0.33) % 1);
+          ctx.fillStyle = `rgba(226, 232, 240, ${(1 - du) * 0.5})`;
+          ctx.beginPath();
+          ctx.arc(cx - (65 + du * 110) * s, floorY - (10 + du * 24) * s, (14 + du * 18) * s, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
 
       ctx.save();
       ctx.translate(cx, bodyY);
       ctx.rotate(lean);
 
-      // Legs + grounded shoes (subtle walking/bouncing cadence)
-      const stride = Math.sin(t * 3.4) * (scene.expr === "worried" ? 22 : 12);
-      ctx.strokeStyle = "#1E293B"; ctx.lineWidth = 34; ctx.lineCap = "round";
-      // Left leg
-      ctx.beginPath(); ctx.moveTo(-36, 92); ctx.lineTo(-42 - stride * 0.4, 186); ctx.stroke();
-      // Right leg
-      ctx.beginPath(); ctx.moveTo(36, 92); ctx.lineTo(42 + stride * 0.4, 186); ctx.stroke();
-      // Shoes
-      ctx.fillStyle = scene.accent;
-      roundRect(-78 - stride * 0.4, 174, 68, 32, 16); ctx.fill();
-      roundRect(14 + stride * 0.4, 174, 68, 32, 16); ctx.fill();
-
-      // Arms (expressive pose per scene expression)
-      const leftArmAngle = scene.expr === "excited" ? -2.2 + Math.sin(t * 7) * 0.3
-        : scene.expr === "shocked" ? -2.4 : -0.6 + Math.sin(t * 2.5) * 0.18;
-      const rightArmAngle = scene.expr === "excited" ? -0.9 + Math.cos(t * 7) * 0.3
-        : scene.expr === "curious" || scene.expr === "focused" ? -0.35 + Math.sin(t * 3) * 0.12
-        : 0.45 + Math.cos(t * 2.5) * 0.15;
-
-      function drawArm(ox, oy, ang, flip) {
+      // Legs + sneakers
+      function drawLeg(ox, oy, ang) {
         ctx.save(); ctx.translate(ox, oy); ctx.rotate(ang);
-        ctx.strokeStyle = "#38BDF8"; ctx.lineWidth = 28; ctx.lineCap = "round";
-        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(flip * 94, 48); ctx.stroke();
-        ctx.fillStyle = "#FDE68A";
-        ctx.beginPath(); ctx.arc(flip * 102, 52, 22, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#0F172A"; ctx.lineWidth = 34 * s; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 104 * s); ctx.stroke();
+        ctx.fillStyle = scene.accent || "#FACC15";
+        roundRect(-24 * s, 92 * s, 66 * s, 32 * s, 16 * s); ctx.fill();
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(-18 * s, 114 * s, 54 * s, 8 * s);
         ctx.restore();
       }
-      drawArm(-76, -12, leftArmAngle, -1);
-      drawArm(76, -12, rightArmAngle, 1);
+      drawLeg(-32 * s, 86 * s, lLeg);
+      drawLeg(32 * s, 86 * s, rLeg);
 
-      // Tapered torso capsule
+      // Back arm
+      function drawArm(ox, oy, ang, bend) {
+        ctx.save(); ctx.translate(ox, oy); ctx.rotate(ang);
+        ctx.strokeStyle = "#0284C7"; ctx.lineWidth = 28 * s; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(74 * s, 26 * s); ctx.stroke();
+        ctx.translate(74 * s, 26 * s); ctx.rotate(bend);
+        ctx.strokeStyle = "#38BDF8"; ctx.lineWidth = 26 * s;
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(62 * s, 10 * s); ctx.stroke();
+        ctx.fillStyle = "#FDE68A";
+        ctx.beginPath(); ctx.arc(68 * s, 12 * s, 22 * s, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+      drawArm(-68 * s, -12 * s, lArm, lBend);
+
+      // Stylish hoodie torso
       ctx.fillStyle = "#1E293B";
-      roundRect(-84, -36, 168, 152, 64); ctx.fill();
-      // Torso jacket stripe
+      roundRect(-78 * s, -36 * s, 156 * s, 140 * s, 58 * s); ctx.fill();
+      ctx.strokeStyle = scene.accent; ctx.lineWidth = 6 * s; ctx.stroke();
+      // Hoodie center stripe / zipper glow
       ctx.fillStyle = scene.accent;
-      roundRect(-14, -22, 28, 120, 14); ctx.fill();
+      roundRect(-11 * s, -22 * s, 22 * s, 112 * s, 11 * s); ctx.fill();
 
-      // Non-circular bean head (35–46% total character height)
-      const headBob = Math.sin(t * 3.1 - 0.5) * 6;
+      // Front arm
+      drawArm(68 * s, -12 * s, rArm, rBend);
+
+      // Big expressive head
+      const headBob = Math.sin(t * 3.5) * 4 * s;
       ctx.save();
-      ctx.translate(0, -148 + headBob);
-      ctx.fillStyle = "#38BDF8";
-      roundRect(-108, -118, 216, 210, 90); ctx.fill();
-      // Dynamic shadow side opposite key light
-      ctx.fillStyle = "rgba(46, 26, 91, 0.34)";
-      roundRect(4, -114, 100, 200, 74); ctx.fill();
-      // Crisp backlit rim crescent
-      ctx.strokeStyle = scene.accent; ctx.lineWidth = 7;
-      ctx.beginPath(); ctx.arc(-4, -12, 106, Math.PI * 0.85, Math.PI * 1.48); ctx.stroke();
+      ctx.translate(0, -138 * s + headBob);
+      // Hair tuft
+      ctx.fillStyle = "#0F172A";
+      ctx.beginPath(); ctx.arc(-28 * s, -104 * s, 32 * s, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(16 * s, -110 * s, 36 * s, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(54 * s, -94 * s, 26 * s, 0, Math.PI * 2); ctx.fill();
 
-      // Eyes (blink + look direction toward prop)
-      const lookX = subPhase === 0 ? 8 : -8;
-      const blink = (t % 3.4) > 3.28 ? 0.16 : 1;
+      // Face capsule
+      ctx.fillStyle = "#FDE68A";
+      roundRect(-96 * s, -98 * s, 192 * s, 184 * s, 82 * s); ctx.fill();
+      // Dynamic cheek shading opposite key light
+      ctx.fillStyle = "rgba(217, 119, 6, 0.16)";
+      roundRect(10 * s, -94 * s, 82 * s, 174 * s, 68 * s); ctx.fill();
+      // Rim highlight crescent matching scene accent
+      ctx.strokeStyle = scene.accent; ctx.lineWidth = 7 * s;
+      ctx.beginPath(); ctx.arc(-4 * s, -8 * s, 96 * s, Math.PI * 0.85, Math.PI * 1.48); ctx.stroke();
+
+      // Eyes (looking right toward scene prop/action!)
+      const lookX = 9 * s;
+      const blink = (t % 3.6) > 3.48 ? 0.14 : 1;
       ctx.fillStyle = "#FFFFFF";
-      ctx.beginPath(); ctx.ellipse(-38, -20, 22, 26 * blink, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.ellipse(38, -20, 22, 26 * blink, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(-34 * s, -12 * s, 22 * s, 26 * s * blink, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(34 * s, -12 * s, 22 * s, 26 * s * blink, 0, 0, Math.PI * 2); ctx.fill();
       if (blink > 0.3) {
         ctx.fillStyle = "#0B0F19";
-        ctx.beginPath(); ctx.arc(-38 + lookX, -18, 10, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc(38 + lookX, -18, 10, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(-34 * s + lookX, -10 * s, 11 * s, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(34 * s + lookX, -10 * s, 11 * s, 0, Math.PI * 2); ctx.fill();
+        // Specular eye catchlights
+        ctx.fillStyle = "#FFFFFF";
+        ctx.beginPath(); ctx.arc(-38 * s + lookX, -15 * s, 4 * s, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(30 * s + lookX, -15 * s, 4 * s, 0, Math.PI * 2); ctx.fill();
       }
 
-      // Eyebrows driven by scene expression
-      ctx.strokeStyle = "#0B0F19"; ctx.lineWidth = 10; ctx.lineCap = "round";
-      const browLift = scene.expr === "shocked" || scene.expr === "excited" ? -16 : scene.expr === "worried" ? -6 : 0;
-      const browTilt = scene.expr === "worried" ? 12 : scene.expr === "focused" ? -10 : 0;
-      ctx.beginPath(); ctx.moveTo(-60, -56 + browLift - browTilt * 0.5); ctx.lineTo(-18, -56 + browLift + browTilt * 0.5); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(18, -56 + browLift + browTilt * 0.5); ctx.lineTo(60, -56 + browLift - browTilt * 0.5); ctx.stroke();
+      // Eyebrows driven by expression
+      ctx.strokeStyle = "#0F172A"; ctx.lineWidth = 10 * s; ctx.lineCap = "round";
+      const browLift = expr === "shocked" || expr === "excited" ? -16 * s : expr === "worried" ? -6 * s : 0;
+      const browTilt = expr === "worried" ? 13 * s : expr === "focused" ? -11 * s : expr === "curious" ? 8 * s : 0;
+      ctx.beginPath(); ctx.moveTo(-56 * s, -48 * s + browLift - browTilt * 0.4); ctx.lineTo(-14 * s, -48 * s + browLift + browTilt * 0.4); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(14 * s, -48 * s + browLift + browTilt * 0.5); ctx.lineTo(56 * s, -48 * s + browLift - browTilt * 0.5); ctx.stroke();
 
       // Mouth expressions
-      ctx.strokeStyle = "#0B0F19"; ctx.fillStyle = "#0B0F19"; ctx.lineWidth = 9;
-      if (scene.expr === "shocked") {
-        ctx.beginPath(); ctx.ellipse(0, 38, 18, 24, 0, 0, Math.PI * 2); ctx.fill();
-      } else if (scene.expr === "happy" || scene.expr === "excited") {
-        ctx.beginPath(); ctx.arc(0, 26, 30, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
-      } else if (scene.expr === "worried") {
-        ctx.beginPath(); ctx.arc(0, 56, 26, 1.15 * Math.PI, 1.85 * Math.PI); ctx.stroke();
-      } else if (scene.expr === "curious") {
-        ctx.beginPath(); ctx.moveTo(-22, 40); ctx.quadraticCurveTo(0, 28, 24, 38); ctx.stroke();
+      ctx.strokeStyle = "#0F172A"; ctx.fillStyle = "#0F172A"; ctx.lineWidth = 9 * s;
+      if (expr === "shocked") {
+        ctx.beginPath(); ctx.ellipse(0, 42 * s, 19 * s, 26 * s, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#FB7185";
+        ctx.beginPath(); ctx.ellipse(0, 56 * s, 11 * s, 7 * s, 0, 0, Math.PI * 2); ctx.fill();
+      } else if (expr === "excited") {
+        ctx.beginPath(); ctx.arc(0, 26 * s, 32 * s, 0.1 * Math.PI, 0.9 * Math.PI); ctx.fill();
+        ctx.fillStyle = "#FFFFFF"; ctx.fillRect(-20 * s, 28 * s, 40 * s, 10 * s);
+      } else if (expr === "happy") {
+        ctx.beginPath(); ctx.arc(0, 24 * s, 30 * s, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+      } else if (expr === "worried") {
+        ctx.beginPath(); ctx.arc(0, 58 * s, 24 * s, 1.15 * Math.PI, 1.85 * Math.PI); ctx.stroke();
+      } else if (expr === "curious") {
+        ctx.beginPath(); ctx.moveTo(-20 * s, 42 * s); ctx.quadraticCurveTo(2 * s, 28 * s, 24 * s, 40 * s); ctx.stroke();
       } else {
-        ctx.beginPath(); ctx.moveTo(-24, 40); ctx.lineTo(24, 40); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(-22 * s, 40 * s); ctx.quadraticCurveTo(4 * s, 48 * s, 26 * s, 34 * s); ctx.stroke();
       }
 
-      // Rosy cheeks for appeal
-      ctx.fillStyle = "rgba(251, 113, 133, 0.35)";
-      ctx.beginPath(); ctx.ellipse(-64, 14, 16, 10, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.ellipse(64, 14, 16, 10, 0, 0, Math.PI * 2); ctx.fill();
-
+      // Rosy cheeks
+      ctx.fillStyle = "rgba(251, 113, 133, 0.42)";
+      ctx.beginPath(); ctx.ellipse(-58 * s, 18 * s, 15 * s, 9 * s, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(58 * s, 18 * s, 15 * s, 9 * s, 0, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
+
       ctx.restore();
     }
 
     function wrapTextLines(text, maxWidth) {
-      const words = text.split(/\s+/).filter(Boolean);
+      const words = String(text || "").split(/\s+/).filter(Boolean);
       const lines = [];
       let cur = "";
       for (const w of words) {
@@ -585,79 +839,119 @@
       const scene = scenes.find(s => clamped >= s.start && clamped < s.end) || scenes[scenes.length - 1];
       const localT = Math.max(0, clamped - scene.start);
       const sceneDur = Math.max(0.5, scene.end - scene.start);
-      // Visual change every ~2.5s inside each scene (subPhase flips halfway!)
-      const subPhase = localT >= Math.min(2.5, sceneDur * 0.5) ? 1 : 0;
+      const subPhase = localT >= sceneDur * 0.5 ? 1 : 0;
+      const p = Math.min(1, localT / sceneDur);
+      const s = width / 1080;
 
-      // Per-scene camera transform
+      // Subtle camera motion per scene
       let camZoom = 1, camX = 0, camY = 0;
-      const p = localT / sceneDur;
-      if (scene.camera === "punch_in") camZoom = 1 + 0.08 * springAt(localT, 14, 0.8);
-      else if (scene.camera === "pan_left") camX = -32 + p * 64;
-      else if (scene.camera === "tilt_up") camY = 26 - p * 52;
-      else if (scene.camera === "dolly_in") camZoom = 0.96 + p * 0.10;
-      else if (scene.camera === "slow_orbit") { camX = Math.sin(p * Math.PI * 2) * 24; camZoom = 1.03; }
-      else camZoom = 1.06 - p * 0.06;
+      if (scene.camera === "punch_in") camZoom = 1 + 0.05 * (localT < 0.05 ? 1 : springAt(localT, 14, 0.8));
+      else if (scene.camera === "pan_left") camX = -18 * s + p * 36 * s;
+      else if (scene.camera === "tilt_up") camY = 18 * s - p * 36 * s;
+      else if (scene.camera === "dolly_in") camZoom = 0.98 + p * 0.06;
+      else if (scene.camera === "track_right") camZoom = 1.02;
+      else camZoom = 1.04 - p * 0.04;
 
       ctx.save();
       ctx.translate(width / 2 + camX, height / 2 + camY);
       ctx.scale(camZoom, camZoom);
       ctx.translate(-width / 2, -height / 2);
 
-      drawBackgroundByScene(scene, clamped, subPhase);
+      // Rich full-bleed animated background & action prop
+      drawWorld(scene, clamped, localT, sceneDur, subPhase);
 
-      // Opposite placement flip on subPhase every ~2.5s for lively retention pacing
-      const charX = subPhase === 0 ? width * 0.34 : width * 0.66;
-      const propX = subPhase === 0 ? width * 0.72 : width * 0.28;
-      const floorY = height * 0.61;
-      drawProp(scene, clamped, localT, propX, height * 0.39, width / 1080);
-      drawCharacter(charX, floorY, clamped, localT, scene, subPhase);
+      // Character X — starts clear of tree and sprints right up to glowing safe house doorway!
+      let charX = width * 0.29;
+      if (scene.pose === "running_indoors") {
+        charX = width * (0.29 + p * 0.22);
+      }
+      drawCharacter(charX, height * 0.658, clamped, localT, scene, subPhase);
       ctx.restore();
 
-      // Top safe beat badge (strictly below 14% top safe line = y > 15.5%)
+      // ---- SAFE-ZONE UI (ALL TEXT >= 36px AT 1080x1920, ZERO TIMING TAGS!) ----
       const cx = width * 0.5;
-      const badgeText = scene.badge || `SCENE ${scene.id + 1}`;
-      ctx.font = `800 ${Math.round(width * 0.029)}px "Noto Sans Telugu", Inter, sans-serif`;
-      const badgeW = Math.min(width * 0.80, Math.max(width * 0.44, ctx.measureText(badgeText).width + width * 0.08));
-      const badgeH = height * 0.036;
-      ctx.fillStyle = "rgba(11, 15, 25, 0.84)";
-      roundRect(cx - badgeW / 2, height * 0.155, badgeW, badgeH, badgeH / 2); ctx.fill();
-      ctx.strokeStyle = scene.accent; ctx.lineWidth = 3; ctx.stroke();
+
+      // 1. Top Badge Pill (y = 14.3%, clears top 14%)
+      const badgeText = String(scene.badge || "SCIENCE FACT").toUpperCase();
+      ctx.font = `800 ${px(38)}px "Space Grotesk", "Inter", sans-serif`;
+      const badgeW = Math.min(width * 0.80, ctx.measureText(badgeText).width + 64 * s);
+      const badgeH = 60 * s;
+      const badgeY = height * 0.143;
+      ctx.fillStyle = "rgba(11, 15, 25, 0.88)";
+      roundRect(cx - badgeW / 2, badgeY, badgeW, badgeH, badgeH / 2); ctx.fill();
+      ctx.strokeStyle = scene.accent; ctx.lineWidth = 5 * s; ctx.stroke();
       ctx.fillStyle = scene.accent;
       ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.fillText(badgeText, cx, height * 0.155 + badgeH / 2 + 1);
+      ctx.fillText(badgeText, cx, badgeY + badgeH / 2 + 2 * s);
 
+      // 2. Source label (STRICTLY >= 36px, fast crisp offset shadow — no slow shadowBlur!)
       if (scene.sourceLabel) {
-        ctx.font = `600 ${Math.round(width * 0.022)}px "Noto Sans Telugu", Inter, sans-serif`;
-        ctx.fillStyle = "rgba(226, 232, 240, 0.82)";
-        ctx.fillText(scene.sourceLabel, cx, height * 0.212);
+        ctx.font = `600 ${px(36)}px "Inter", sans-serif`;
+        ctx.fillStyle = "rgba(0, 0, 0, 0.72)";
+        ctx.fillText(scene.sourceLabel, cx + 2 * s, badgeY + badgeH + 30 * s);
+        ctx.fillStyle = "rgba(241, 245, 249, 0.96)";
+        ctx.fillText(scene.sourceLabel, cx, badgeY + badgeH + 28 * s);
       }
 
-      // Caption strictly inside safe box (clears 8% sides and 22% bottom UI zone)
+      // 3. Compact Hero Stat Card (y = 21.6%..31.4% -> 100+ px gap above character hair!)
+      const statText = subPhase === 0 ? (scene.heroStat || "") : (scene.heroStatAlt || scene.heroStat || "");
+      const subLabel = subPhase === 0 ? (scene.heroLabel || "") : (scene.heroLabelAlt || scene.heroLabel || "");
+      if (statText) {
+        const cardW = width * 0.84, cardH = 188 * s;
+        const cardY = height * 0.216;
+        ctx.fillStyle = "rgba(9, 13, 24, 0.82)";
+        roundRect(cx - cardW / 2, cardY, cardW, cardH, 30 * s); ctx.fill();
+        ctx.strokeStyle = scene.accent; ctx.lineWidth = 5 * s; ctx.stroke();
+
+        // Auto-fit stat size, always well above 36px
+        let statSize = 90;
+        ctx.font = `900 ${px(statSize)}px "Space Grotesk", "Inter", sans-serif`;
+        while (ctx.measureText(statText).width > cardW - 60 * s && statSize > 60) {
+          statSize -= 6;
+          ctx.font = `900 ${px(statSize)}px "Space Grotesk", "Inter", sans-serif`;
+        }
+        ctx.fillStyle = subPhase === 0 ? scene.accent : "#38BDF8";
+        ctx.fillText(statText, cx, cardY + 68 * s);
+
+        if (subLabel) {
+          let subSize = 38;
+          ctx.font = `700 ${px(subSize)}px "Inter", sans-serif`;
+          while (ctx.measureText(subLabel).width > cardW - 56 * s && subSize > 36) {
+            subSize -= 2;
+            ctx.font = `700 ${px(subSize)}px "Inter", sans-serif`;
+          }
+          ctx.fillStyle = "#F8FAFC";
+          ctx.fillText(subLabel, cx, cardY + 142 * s);
+        }
+      }
+
+      // 4. English Caption Box (strictly >= 36px — rendered bold at 52px, clearing bottom 22%!)
       const cap = captions.find(c => clamped >= c.start && clamped < c.end) || captions[captions.length - 1];
       if (cap && cap.text) {
-        const fontSize = Math.round(width * 0.046);
-        const maxBoxW = width * 0.80; // clears 8% left + 8% right margins
-        ctx.font = `800 ${fontSize}px "Noto Sans Telugu", Inter, sans-serif`;
-        const lines = wrapTextLines(cap.text, maxBoxW - width * 0.07);
-        const lineH = fontSize * 1.44;
-        const boxH = lines.length * lineH + fontSize * 0.65;
-        const maxBottom = height * 0.755; // strict margin above 22% (0.78) bottom unsafe zone
-        const desiredCenterY = height * 0.69;
-        const boxTop = Math.min(desiredCenterY - boxH / 2, maxBottom - boxH);
+        const fontSize = px(52);
+        const maxBoxW = width * 0.84; // clears 8% left + 8% right margins
+        ctx.font = `800 ${fontSize}px "Inter", "Space Grotesk", sans-serif`;
+        const lines = wrapTextLines(cap.text, maxBoxW - 68 * s);
+        const lineH = fontSize * 1.28;
+        const boxH = lines.length * lineH + 46 * s;
+        const maxBottom = height * 0.752; // clear of 22% (0.78) bottom unsafe zone
+        const boxTop = maxBottom - boxH;
 
-        ctx.fillStyle = "rgba(11, 15, 25, 0.88)";
-        roundRect(cx - maxBoxW / 2, boxTop, maxBoxW, boxH, 24); ctx.fill();
-        ctx.strokeStyle = scene.accent + "99"; ctx.lineWidth = 3; ctx.stroke();
+        ctx.fillStyle = "rgba(9, 13, 24, 0.90)";
+        roundRect(cx - maxBoxW / 2, boxTop, maxBoxW, boxH, 28 * s); ctx.fill();
+        ctx.strokeStyle = scene.accent; ctx.lineWidth = 4 * s; ctx.stroke();
 
         ctx.textAlign = "left"; ctx.textBaseline = "middle";
+        const accentWord = String(cap.accent || "").toLowerCase();
         lines.forEach((lineStr, li) => {
           const words = lineStr.split(/\s+/);
           const spaceW = ctx.measureText(" ").width;
           const totalW = words.reduce((a, w) => a + ctx.measureText(w).width, 0) + spaceW * Math.max(0, words.length - 1);
           let dx = cx - totalW / 2;
-          const dy = boxTop + fontSize * 0.34 + lineH * (li + 0.5);
+          const dy = boxTop + 23 * s + lineH * (li + 0.5);
           words.forEach((w) => {
-            const isAccent = cap.accent && w.toLowerCase().includes(cap.accent.toLowerCase());
+            const cleanW = w.toLowerCase().replace(/[^a-z0-9°%,!]/g, "");
+            const isAccent = accentWord && (w.toLowerCase() === accentWord || cleanW === accentWord.replace(/[^a-z0-9°%,!]/g, ""));
             ctx.fillStyle = isAccent ? "#FACC15" : "#FFFFFF";
             ctx.fillText(w, dx, dy);
             dx += ctx.measureText(w).width + spaceW;
@@ -665,13 +959,13 @@
         });
       }
 
-      // Safe-zone progress bar just below captions (y = 76.6%, above 78% bottom line)
-      const progW = width * 0.80, progH = Math.max(6, Math.round(height * 0.0045));
+      // 5. Thin safe-zone progress bar below captions (y = 76.6%, inside safe area)
+      const progW = width * 0.84, progH = 10 * s;
       const progX = cx - progW / 2, progY = height * 0.766;
-      ctx.fillStyle = "rgba(255, 255, 255, 0.16)";
+      ctx.fillStyle = "rgba(255, 255, 255, 0.22)";
       roundRect(progX, progY, progW, progH, progH / 2); ctx.fill();
       ctx.fillStyle = scene.accent;
-      roundRect(progX, progY, progW * (clamped / Math.max(0.1, DURATION)), progH, progH / 2); ctx.fill();
+      roundRect(progX, progY, Math.max(progH, progW * (clamped / Math.max(0.1, DURATION))), progH, progH / 2); ctx.fill();
     }
 
     window.__timelines = [{ seek(t) { window.seekTo(t); }, duration() { return DURATION; } }];
