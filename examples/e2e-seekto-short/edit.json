@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "e2e-seekto-short",
+  "title": "Why Your Video Drops Frames (1 Clock Fix)",
+  "stylePack": "locked-3d",
+  "captionDirector": "editorial-reel-director",
+  "personality": "snappy-tech",
+  "intensityLevel": 4,
+  "resolution": { "width": 1080, "height": 1920, "fps": 30 },
+  "durationSec": 48.0,
+  "palette": {
+    "ground60": "#0B0F19",
+    "surface30": "#161E31",
+    "accent10": "#FACC15",
+    "secondary": "#38BDF8",
+    "shadowTint": "rgba(46, 26, 91, 0.45)"
+  },
+  "safeZones": { "topPct": 14, "bottomPct": 22, "leftPct": 8, "rightPct": 8 },
+  "audio": {
+    "targetLufs": -14.0,
+    "truePeakDbtp": -1.2,
+    "lraTarget": 3.0,
+    "sfxGainDb": -5,
+    "musicDuckDb": -17
+  },
+  "beats": [
+    { "id": "b1", "start": 0.0, "end": 6.0, "role": "hook", "camera": "punch_in", "spring": { "omega": 24, "zeta": 0.82 } },
+    { "id": "b2", "start": 6.0, "end": 14.0, "role": "stakes", "camera": "whip_left", "spring": { "omega": 20, "zeta": 0.72 } },
+    { "id": "b3", "start": 14.0, "end": 24.0, "role": "cutaway", "camera": "dolly_in", "spring": { "omega": 22, "zeta": 0.78 } },
+    { "id": "b4", "start": 24.0, "end": 32.0, "role": "payoff", "camera": "snap_center", "spring": { "omega": 18, "zeta": 0.58 } },
+    { "id": "b5", "start": 32.0, "end": 40.0, "role": "dark_science_zoom", "camera": "macro_dive", "spring": { "omega": 14, "zeta": 0.90 } },
+    { "id": "b6", "start": 40.0, "end": 45.0, "role": "proof_card", "camera": "static_hold", "spring": { "omega": 24, "zeta": 0.82 } },
+    { "id": "b7", "start": 45.0, "end": 48.0, "role": "loop_bridge", "camera": "match_cut_zero", "spring": { "omega": 24, "zeta": 0.82 } }
+  ]
+}

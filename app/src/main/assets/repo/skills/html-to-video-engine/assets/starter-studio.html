@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Motion Smart Skills — Deterministic 9:16 Starter Studio</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --panel: #111827;
+      --border: #1f2937;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --cyan: #38bdf8;
+      --gold: #facc15;
+      --danger: #f43f5e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      overflow: hidden;
+    }
+    body.render-mode {
+      display: block;
+      background: #000;
+      overflow: hidden;
+    }
+    body.render-mode .hud,
+    body.render-mode .sidebar { display: none !important; }
+    body.render-mode .stage-wrap { padding: 0; }
+    body.render-mode #viewport-fit { transform: none !important; box-shadow: none !important; }
+
+    .stage-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      gap: 12px;
+      height: 100vh;
+      background: radial-gradient(circle at 50% 35%, #162038 0%, #0b0f19 72%);
+    }
+    #viewport-fit {
+      transform-origin: center center;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+      border: 1px solid #263249;
+    }
+    #composition {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      background: #0b0f19;
+      overflow: hidden;
+    }
+    #stage-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .safe-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: none;
+    }
+    .safe-overlay.visible { display: block; }
+    .safe-top {
+      position: absolute; top: 0; left: 0; right: 0; height: 14%;
+      background: rgba(244, 63, 94, 0.14);
+      border-bottom: 3px dashed rgba(244, 63, 94, 0.8);
+    }
+    .safe-bottom {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 22%;
+      background: rgba(244, 63, 94, 0.14);
+      border-top: 3px dashed rgba(244, 63, 94, 0.8);
+    }
+    .safe-left {
+      position: absolute; top: 14%; bottom: 22%; left: 0; width: 8%;
+      background: rgba(250, 204, 21, 0.10);
+      border-right: 3px dashed rgba(250, 204, 21, 0.7);
+    }
+    .safe-right {
+      position: absolute; top: 14%; bottom: 22%; right: 0; width: 8%;
+      background: rgba(250, 204, 21, 0.10);
+      border-left: 3px dashed rgba(250, 204, 21, 0.7);
+    }
+    .safe-tag {
+      position: absolute; font: 700 28px/1 monospace; color: #fecdd3;
+      padding: 12px 18px;
+    }
+
+    .hud {
+      display: flex; align-items: center; gap: 10px;
+      background: rgba(17, 24, 39, 0.92);
+      border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 12px;
+      width: min(760px, 95%);
+    }
+    .hud input[type="range"] { flex: 1; accent-color: var(--cyan); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+
+    .sidebar {
+      background: var(--panel);
+      border-left: 1px solid var(--border);
+      padding: 16px;
+      overflow-y: auto;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    h2 { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cyan); }
+    .card {
+      background: #0d1322;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    button, .file-btn {
+      background: #1f2937;
+      color: var(--text);
+      border: 1px solid #374151;
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover, .file-btn:hover { border-color: var(--cyan); }
+    button.primary { background: #0284c7; border-color: #38bdf8; }
+    button.gold { background: #a16207; border-color: var(--gold); color: #fef9c3; }
+    button.active { outline: 2px solid var(--cyan); }
+    textarea {
+      width: 100%; min-height: 120px; background: #070b14; color: var(--text);
+      border: 1px solid #334155; border-radius: 8px; padding: 8px;
+      font: 12px/1.45 ui-monospace, monospace; resize: vertical;
+    }
+    .note { font-size: 11px; color: var(--muted); line-height: 1.4; }
+    .warn { color: #fde68a; }
+    input[type="file"] { display: none; }
+    .status { font-size: 11px; color: #7dd3fc; }
+  </style>
+</head>
+<body>
+  <main class="stage-wrap">
+    <div id="viewport-fit">
+      <div id="composition" data-width="1080" data-height="1920" data-fps="30" data-duration="12">
+        <canvas id="stage-canvas" width="1080" height="1920"></canvas>
+        <div id="safe-overlay" class="safe-overlay">
+          <div class="safe-top"><span class="safe-tag">TOP 14% UNSAFE</span></div>
+          <div class="safe-bottom"><span class="safe-tag">BOTTOM 22% UI ZONE</span></div>
+          <div class="safe-left"></div>
+          <div class="safe-right"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud">
+      <button id="play-btn" class="primary">Play</button>
+      <input id="scrubber" type="range" min="0" max="12" step="0.01" value="0" aria-label="Timeline scrubber" />
+      <span id="time-readout" class="mono">0.00s / 12.00s</span>
+      <button id="sfx-toggle">SFX: ON</button>
+    </div>
+  </main>
+
+  <aside class="sidebar">
+    <div class="card">
+      <h2>Scene Jump &amp; Resolution</h2>
+      <div class="btn-row" id="scene-buttons"></div>
+      <div class="btn-row">
+        <button id="res-1080" class="active">1080×1920</button>
+        <button id="res-720">720×1280</button>
+        <button id="safe-toggle">Safe Margins</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Live Script / Caption Editor</h2>
+      <p class="note">Format: <code>start-end | text | accentWord</code></p>
+      <textarea id="script-editor">0-3 | Stop building flat videos | flat
+3-6 | Every frame obeys seekTo(t) | seekTo(t)
+6-9 | One light source grounds it | light
+9-12 | Ship deterministic 9:16 MP4s | 9:16</textarea>
+      <div class="btn-row">
+        <button id="apply-script">Apply Captions</button>
+        <button id="export-srt">Export .SRT</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Voiceover &amp; Audio Routing</h2>
+      <p class="note warn">Browser SpeechSynthesis is preview-only. For final MP4 renders, upload an edge-tts / kokoro-onnx MP3 or WAV routed via MediaStreamAudioDestinationNode.</p>
+      <div class="btn-row">
+        <label class="file-btn">Upload VO MP3/WAV<input id="vo-upload" type="file" accept="audio/*" /></label>
+        <button id="preview-tts">TTS Preview</button>
+      </div>
+      <span id="vo-status" class="status">No VO uploaded (procedural SFX active)</span>
+    </div>
+
+    <div class="card">
+      <h2>QA &amp; Export</h2>
+      <div class="btn-row">
+        <button id="contact-sheet-btn" class="gold">Download 6×3 Sheet</button>
+        <button id="record-btn" class="primary">Export WebM/MP4</button>
+      </div>
+      <p id="export-status" class="note">Tip: append <code>?render=1</code> for headless Playwright capture.</p>
+    </div>
+  </aside>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const isRenderMode = params.get("render") === "1";
+    if (isRenderMode) document.body.classList.add("render-mode");
+
+    const comp = document.getElementById("composition");
+    const viewportFit = document.getElementById("viewport-fit");
+    const canvas = document.getElementById("stage-canvas");
+    function detectWebGLFallback() {
+      try {
+        const probe = document.createElement("canvas");
+        const gl = probe.getContext("webgl2") || probe.getContext("webgl");
+        return Boolean(gl);
+      } catch (_) {
+        return false;
+      }
+    }
+    const HAS_WEBGL = detectWebGLFallback();
+    window.__rendererMode = HAS_WEBGL ? "canvas-2d-primary (webgl-available)" : "canvas-2d-fallback";
+    const ctx = canvas.getContext("2d");
+    const safeOverlay = document.getElementById("safe-overlay");
+    const scrubber = document.getElementById("scrubber");
+    const timeReadout = document.getElementById("time-readout");
+    const playBtn = document.getElementById("play-btn");
+    const exportStatus = document.getElementById("export-status");
+    let activeRecorder = null;
+
+    let DURATION = Number(comp.dataset.duration || 12);
+    let FPS = Number(comp.dataset.fps || 30);
+    let width = 1080, height = 1920;
+    let currentTime = 0, playing = false, rafId = null, lastPerf = 0;
+    let sfxEnabled = true, lastBeatIdx = -1;
+    let audioCtx = null, audioDest = null, voBuffer = null, voSource = null;
+
+    const scenes = [
+      { id: 0, label: "Hook", start: 0, end: 3, bgTop: "#0F172A", bgBot: "#1E1B4B", accent: "#FACC15" },
+      { id: 1, label: "Engine", start: 3, end: 6, bgTop: "#082F49", bgBot: "#0B0F19", accent: "#38BDF8" },
+      { id: 2, label: "Light", start: 6, end: 9, bgTop: "#1E1B4B", bgBot: "#0B0F19", accent: "#F59E0B" },
+      { id: 3, label: "Loop", start: 9, end: 12, bgTop: "#0B192C", bgBot: "#0F172A", accent: "#34D399" }
+    ];
+
+    let captions = [];
+    function parseCaptions() {
+      const raw = document.getElementById("script-editor").value.trim();
+      captions = raw.split(/\n+/).map((line) => {
+        const parts = line.split("|").map(s => s.trim());
+        const [sStr, eStr] = (parts[0] || "0-3").split("-");
+        return {
+          start: Number(sStr) || 0,
+          end: Number(eStr) || 3,
+          text: parts[1] || "",
+          accent: parts[2] || ""
+        };
+      });
+    }
+    parseCaptions();
+
+    function seeded(n) {
+      const x = Math.sin(n * 127.1 + 311.7) * 43758.5453123;
+      return x - Math.floor(x);
+    }
+
+    function springAt(t, omega = 22, zeta = 0.72) {
+      if (t <= 0) return 0;
+      const wd = omega * Math.sqrt(Math.max(0.01, 1 - zeta * zeta));
+      const env = Math.exp(-zeta * omega * t);
+      return 1 - env * (Math.cos(wd * t) + ((zeta * omega) / wd) * Math.sin(wd * t));
+    }
+
+    function fitViewport() {
+      if (isRenderMode) return;
+      const availW = Math.max(240, window.innerWidth - 430);
+      const availH = Math.max(320, window.innerHeight - 105);
+      const scale = Math.min(availW / width, availH / height, 0.45);
+      viewportFit.style.transform = `scale(${scale})`;
+    }
+    window.addEventListener("resize", fitViewport);
+
+    function drawFrame(t) {
+      const clamped = Math.max(0, Math.min(DURATION, t));
+      const scene = scenes.find(s => clamped >= s.start && clamped < s.end) || scenes[scenes.length - 1];
+      const localT = Math.max(0, clamped - scene.start);
+      const pop = springAt(localT, 18, 0.62);
+
+      // Layer 1: Background with motivating upper-left key glow
+      const grad = ctx.createLinearGradient(0, 0, width, height);
+      grad.addColorStop(0, scene.bgTop);
+      grad.addColorStop(1, scene.bgBot);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, width, height);
+
+      const keyGlow = ctx.createRadialGradient(width * 0.24, height * 0.18, 10, width * 0.24, height * 0.18, width * 0.9);
+      keyGlow.addColorStop(0, "rgba(250, 204, 21, 0.24)");
+      keyGlow.addColorStop(1, "rgba(250, 204, 21, 0)");
+      ctx.fillStyle = keyGlow;
+      ctx.fillRect(0, 0, width, height);
+
+      // Seeded ambient particles (capped at 45 for Iris Xe)
+      for (let i = 0; i < 45; i++) {
+        const px = seeded(i * 3 + 1) * width;
+        const baseY = seeded(i * 3 + 2) * height;
+        const py = (baseY - clamped * (24 + seeded(i) * 40) + height * 4) % height;
+        const r = 2 + seeded(i * 7) * 5;
+        ctx.fillStyle = i % 5 === 0 ? "rgba(250, 204, 21, 0.55)" : "rgba(56, 189, 248, 0.32)";
+        ctx.beginPath();
+        ctx.arc(px, py, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Layer 2: Stylized floor & violet contact shadow pool (locked-3d cue)
+      const cx = width * 0.5;
+      const floorY = height * 0.66;
+      const shadowGrad = ctx.createRadialGradient(cx, floorY, 16, cx, floorY, width * 0.32);
+      shadowGrad.addColorStop(0, "rgba(46, 26, 91, 0.68)");
+      shadowGrad.addColorStop(1, "rgba(46, 26, 91, 0)");
+      ctx.save();
+      ctx.translate(cx, floorY);
+      ctx.scale(1, 0.26);
+      ctx.fillStyle = shadowGrad;
+      ctx.beginPath();
+      ctx.arc(0, 0, width * 0.32, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // Layer 3: Non-circular bean-head character / focal hero orb with rim crescent
+      const heroY = height * 0.48 - Math.sin(clamped * 2.2) * 18 + (1 - pop) * 90;
+      const squashX = 1 + (1 - pop) * 0.14;
+      const squashY = 1 / squashX;
+      ctx.save();
+      ctx.translate(cx, heroY);
+      ctx.scale(squashX, squashY);
+
+      // Torso capsule
+      ctx.fillStyle = "#1E293B";
+      roundRect(ctx, -width * 0.10, width * 0.08, width * 0.20, width * 0.22, width * 0.09);
+      ctx.fill();
+
+      // Bean-head (flat matte paint + rim + shadow side)
+      ctx.fillStyle = "#38BDF8";
+      roundRect(ctx, -width * 0.16, -width * 0.22, width * 0.32, width * 0.34, width * 0.14);
+      ctx.fill();
+      // Dynamic shadow side away from upper-left key
+      ctx.fillStyle = "rgba(46, 26, 91, 0.35)";
+      roundRect(ctx, 0, -width * 0.21, width * 0.15, width * 0.32, width * 0.10);
+      ctx.fill();
+      // Key rim crescent
+      ctx.strokeStyle = scene.accent;
+      ctx.lineWidth = Math.max(4, width * 0.006);
+      ctx.beginPath();
+      ctx.arc(-width * 0.02, -width * 0.05, width * 0.155, Math.PI * 0.85, Math.PI * 1.48);
+      ctx.stroke();
+
+      // Minimal expressive eyes
+      ctx.fillStyle = "#0B0F19";
+      const blink = (clamped % 3.2) > 3.08 ? 0.18 : 1;
+      ctx.beginPath();
+      ctx.ellipse(-width * 0.055, -width * 0.06, width * 0.022, width * 0.032 * blink, 0, 0, Math.PI * 2);
+      ctx.ellipse(width * 0.035, -width * 0.06, width * 0.022, width * 0.032 * blink, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // Top safe beat badge
+      ctx.fillStyle = "rgba(11, 15, 25, 0.72)";
+      const badgeW = width * 0.34, badgeH = height * 0.034;
+      roundRect(ctx, cx - badgeW / 2, height * 0.165, badgeW, badgeH, badgeH / 2);
+      ctx.fill();
+      ctx.strokeStyle = scene.accent;
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      ctx.fillStyle = scene.accent;
+      ctx.font = `800 ${Math.round(width * 0.032)}px Inter, sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(`BEAT ${scene.id + 1} · ${scene.label.toUpperCase()}`, cx, height * 0.165 + badgeH / 2 + 2);
+
+      // Safe-zone anchored caption with active gold word highlight
+      const cap = captions.find(c => clamped >= c.start && clamped < c.end) || captions[captions.length - 1];
+      if (cap && cap.text) {
+        const capY = height * 0.72;
+        const words = cap.text.split(/\s+/);
+        const fontSize = Math.round(width * 0.058);
+        ctx.font = `900 ${fontSize}px Inter, sans-serif`;
+        const fullW = Math.min(width * 0.80, ctx.measureText(cap.text).width + width * 0.08);
+        ctx.fillStyle = "rgba(11, 15, 25, 0.78)";
+        roundRect(ctx, cx - fullW / 2, capY - fontSize * 0.95, fullW, fontSize * 1.9, 26);
+        ctx.fill();
+
+        const spaceW = ctx.measureText(" ").width;
+        const totalLineW = words.reduce((a, w) => a + ctx.measureText(w).width, 0) + spaceW * (words.length - 1);
+        let drawX = cx - totalLineW / 2;
+        ctx.textAlign = "left";
+        ctx.textBaseline = "middle";
+        words.forEach((word) => {
+          const isAccent = cap.accent && word.toLowerCase().includes(cap.accent.toLowerCase());
+          ctx.fillStyle = isAccent ? "#FACC15" : "#FFFFFF";
+          ctx.fillText(word, drawX, capY);
+          drawX += ctx.measureText(word).width + spaceW;
+        });
+      }
+    }
+
+    function roundRect(c, x, y, w, h, r) {
+      c.beginPath();
+      c.roundRect(x, y, w, h, r);
+    }
+
+    // Master deterministic contract exposed for Playwright / HyperFrames
+    const masterShim = {
+      seek(t) { window.seekTo(t); },
+      duration() { return DURATION; }
+    };
+    window.__timelines = [masterShim];
+    window.seekTo = function(t) {
+      currentTime = Math.max(0, Math.min(DURATION, Number(t) || 0));
+      scrubber.value = currentTime.toFixed(2);
+      timeReadout.textContent = `${currentTime.toFixed(2)}s / ${DURATION.toFixed(2)}s`;
+      drawFrame(currentTime);
+    };
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        audioDest = audioCtx.createMediaStreamDestination();
+      }
+      if (audioCtx.state === "suspended") audioCtx.resume();
+    }
+
+    function playProceduralPop(freq = 280) {
+      if (!sfxEnabled || isRenderMode) return;
+      ensureAudio();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(freq * 1.9, audioCtx.currentTime + 0.08);
+      gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.14);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      gain.connect(audioDest);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.15);
+    }
+
+    function startVoAt(offsetSec) {
+      if (!voBuffer) return;
+      ensureAudio();
+      stopVo();
+      voSource = audioCtx.createBufferSource();
+      voSource.buffer = voBuffer;
+      voSource.connect(audioCtx.destination);
+      voSource.connect(audioDest);
+      voSource.start(0, Math.min(offsetSec, Math.max(0, voBuffer.duration - 0.05)));
+    }
+    function stopVo() {
+      if (voSource) { try { voSource.stop(); } catch (_) {} voSource = null; }
+    }
+
+    function tick(now) {
+      if (!playing) return;
+      const dt = (now - lastPerf) / 1000;
+      lastPerf = now;
+      currentTime += dt;
+      if (currentTime >= DURATION) { currentTime = 0; lastBeatIdx = -1; if (voBuffer) startVoAt(0); }
+      const bIdx = scenes.findIndex(s => currentTime >= s.start && currentTime < s.end);
+      if (bIdx !== lastBeatIdx && bIdx >= 0) { lastBeatIdx = bIdx; playProceduralPop(220 + bIdx * 55); }
+      window.seekTo(currentTime);
+      rafId = requestAnimationFrame(tick);
+    }
+
+    playBtn.onclick = () => {
+      playing = !playing;
+      playBtn.textContent = playing ? "Pause" : "Play";
+      if (playing) { lastPerf = performance.now(); startVoAt(currentTime); rafId = requestAnimationFrame(tick); }
+      else { cancelAnimationFrame(rafId); stopVo(); }
+    };
+    scrubber.oninput = (e) => window.seekTo(Number(e.target.value));
+    document.getElementById("sfx-toggle").onclick = (e) => {
+      sfxEnabled = !sfxEnabled;
+      e.target.textContent = `SFX: ${sfxEnabled ? "ON" : "OFF"}`;
+    };
+    document.getElementById("safe-toggle").onclick = (e) => {
+      safeOverlay.classList.toggle("visible");
+      e.target.classList.toggle("active");
+    };
+    document.getElementById("res-1080").onclick = () => setRes(1080, 1920, "res-1080");
+    document.getElementById("res-720").onclick = () => setRes(720, 1280, "res-720");
+    function setRes(w, h, activeId) {
+      width = w; height = h;
+      comp.style.width = w + "px"; comp.style.height = h + "px";
+      comp.dataset.width = w; comp.dataset.height = h;
+      canvas.width = w; canvas.height = h;
+      document.getElementById("res-1080").classList.toggle("active", activeId === "res-1080");
+      document.getElementById("res-720").classList.toggle("active", activeId === "res-720");
+      fitViewport();
+      window.seekTo(currentTime);
+    }
+
+    const sceneWrap = document.getElementById("scene-buttons");
+    scenes.forEach(s => {
+      const b = document.createElement("button");
+      b.textContent = `${s.id + 1}: ${s.label}`;
+      b.onclick = () => window.seekTo(s.start);
+      sceneWrap.appendChild(b);
+    });
+
+    document.getElementById("apply-script").onclick = () => { parseCaptions(); window.seekTo(currentTime); };
+    document.getElementById("export-srt").onclick = () => {
+      const fmt = (sec) => {
+        const ms = Math.floor((sec % 1) * 1000).toString().padStart(3, "0");
+        const s = Math.floor(sec % 60).toString().padStart(2, "0");
+        const m = Math.floor(sec / 60).toString().padStart(2, "0");
+        return `00:${m}:${s},${ms}`;
+      };
+      const srt = captions.map((c, i) => `${i + 1}\n${fmt(c.start)} --> ${fmt(c.end)}\n${c.text}\n`).join("\n");
+      downloadBlob(new Blob([srt], { type: "text/plain" }), "captions.srt");
+    };
+
+    document.getElementById("vo-upload").onchange = async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      ensureAudio();
+      const buf = await file.arrayBuffer();
+      voBuffer = await audioCtx.decodeAudioData(buf);
+      document.getElementById("vo-status").textContent = `Loaded ${file.name} (${voBuffer.duration.toFixed(1)}s)`;
+    };
+
+    document.getElementById("preview-tts").onclick = () => {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const msg = new SpeechSynthesisUtterance(captions.map(c => c.text).join(". "));
+      window.speechSynthesis.speak(msg);
+    };
+
+    document.getElementById("contact-sheet-btn").onclick = () => {
+      const cols = 6, rows = 3, tw = 180, th = 320;
+      const sheet = document.createElement("canvas");
+      sheet.width = cols * tw; sheet.height = rows * th;
+      const sctx = sheet.getContext("2d");
+      sctx.fillStyle = "#05070d"; sctx.fillRect(0, 0, sheet.width, sheet.height);
+      const saved = currentTime;
+      for (let i = 0; i < cols * rows; i++) {
+        const t = (i / (cols * rows - 1)) * DURATION;
+        drawFrame(t);
+        const gx = (i % cols) * tw, gy = Math.floor(i / cols) * th;
+        sctx.drawImage(canvas, gx, gy, tw, th);
+        sctx.fillStyle = "rgba(0,0,0,0.68)";
+        sctx.fillRect(gx + 4, gy + 4, 72, 22);
+        sctx.fillStyle = "#FACC15";
+        sctx.font = "bold 13px monospace";
+        sctx.fillText(`${t.toFixed(2)}s`, gx + 10, gy + 20);
+      }
+      drawFrame(saved);
+      sheet.toBlob(b => { if (b) downloadBlob(b, "contact-sheet-6x3.png"); });
+    };
+
+    document.getElementById("record-btn").onclick = () => {
+      if (activeRecorder && activeRecorder.state === "recording") {
+        exportStatus.textContent = "Recording already in progress...";
+        return;
+      }
+      if (typeof MediaRecorder === "undefined") {
+        exportStatus.textContent = "MediaRecorder unsupported in this browser; use scripts/render-html-mp4.mjs.";
+        return;
+      }
+      ensureAudio();
+      const vStream = canvas.captureStream(FPS);
+      const tracks = [...vStream.getVideoTracks(), ...audioDest.stream.getAudioTracks()];
+      const mixed = new MediaStream(tracks);
+      const candidates = ["video/mp4", "video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"];
+      const chosenMime = candidates.find(m => MediaRecorder.isTypeSupported(m)) || "";
+      const rec = chosenMime ? new MediaRecorder(mixed, { mimeType: chosenMime }) : new MediaRecorder(mixed);
+      activeRecorder = rec;
+      const chunks = [];
+      rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+      rec.onstop = () => {
+        activeRecorder = null;
+        const mimeOut = rec.mimeType || chosenMime || "video/webm";
+        const ext = mimeOut.includes("mp4") ? "mp4" : "webm";
+        downloadBlob(new Blob(chunks, { type: mimeOut }), `studio-export.${ext}`);
+        exportStatus.textContent = `Saved studio-export.${ext}`;
+      };
+      window.seekTo(0); lastBeatIdx = -1; startVoAt(0);
+      playing = true; lastPerf = performance.now(); rafId = requestAnimationFrame(tick);
+      rec.start();
+      exportStatus.textContent = `Recording ${DURATION}s real-time preview (${window.__rendererMode})...`;
+      setTimeout(() => {
+        playing = false; cancelAnimationFrame(rafId); stopVo();
+        if (rec.state === "recording") rec.stop();
+      }, DURATION * 1000);
+    };
+
+    function downloadBlob(blob, filename) {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    }
+
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+      fitViewport();
+      window.seekTo(0);
+      window.__studioReady = true;
+    });
+  </script>
+</body>
+</html>

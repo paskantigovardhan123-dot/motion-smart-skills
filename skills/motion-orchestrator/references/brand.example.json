@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1.0",
+  "channelName": "Your Channel Name",
+  "handle": "@yourhandle",
+  "defaultLanguage": "en",
+  "secondaryLanguages": ["te-Latn", "ta-Latn"],
+  "aspectRatio": "9:16",
+  "resolution": { "width": 1080, "height": 1920, "fps": 30 },
+  "intensityLevel": 4,
+  "defaultStylePack": "locked-3d",
+  "defaultPersonality": "snappy-tech",
+  "hostCharacter": {
+    "enabled": false,
+    "name": "Host",
+    "silhouette": "bean-head-38pct",
+    "primaryHex": "#38BDF8",
+    "accentHex": "#FACC15",
+    "notes": "Never store likeness credentials or private tokens here."
+  },
+  "audio": {
+    "ttsProvider": "edge-tts",
+    "voiceId": "en-US-AndrewMultilingualNeural",
+    "targetIntegratedLufs": -14.0,
+    "truePeakCeilingDbtp": -1.0,
+    "musicDuckingDb": -17
+  },
+  "paths": {
+    "outputFolder": "./renders",
+    "queueFolder": "./queue"
+  },
+  "safety": {
+    "humanReviewRequiredBeforeUpload": true,
+    "defaultContainsSyntheticMedia": false
+  }
+}

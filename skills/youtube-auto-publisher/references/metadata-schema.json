@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "YouTube Short Metadata Sidecar",
+  "type": "object",
+  "required": [
+    "title",
+    "description",
+    "tags",
+    "categoryId",
+    "privacyStatus",
+    "containsSyntheticMedia",
+    "defaultLanguage"
+  ],
+  "properties": {
+    "title": { "type": "string", "minLength": 5, "maxLength": 100 },
+    "description": { "type": "string", "minLength": 20, "maxLength": 5000 },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 3,
+      "maxItems": 20
+    },
+    "categoryId": { "type": "string", "pattern": "^[0-9]{1,2}$" },
+    "privacyStatus": { "type": "string", "enum": ["private", "unlisted", "public"] },
+    "publishAt": {
+      "type": ["string", "null"],
+      "description": "Optional RFC 3339 UTC timestamp (e.g. 2027-01-15T14:30:00Z). Requires privacyStatus='private'."
+    },
+    "containsSyntheticMedia": { "type": "boolean" },
+    "defaultLanguage": { "type": "string", "minLength": 2, "maxLength": 10 },
+    "pinnedComment": { "type": "string", "maxLength": 500 },
+    "humanReviewed": { "type": "boolean" }
+  },
+  "examples": [
+    {
+      "title": "Why Every Frame Needs seekTo(t) — Deterministic Shorts Engine",
+      "description": "Real-time timers drop frames and ruin audio sync. Here is how one deterministic clock fixes 9:16 renders on integrated GPUs.\n\n00:00 The frame-drop problem\n00:08 How window.seekTo(t) works\n00:24 Safe-zone math (14% / 22% / 8%)\n00:42 Clean -14 LUFS export\n\nSources: W3C Canvas 2D Spec, ITU-R BS.1770-4 loudness standard.\n\n#MotionGraphics #Shorts #CreativeCoding #WebAnimation #FFmpeg #Playwright #VideoPipeline #GSAP #DesignEngineering #DevTools",
+      "tags": [
+        "motion graphics",
+        "html to video",
+        "window seekTo",
+        "ffmpeg loudnorm",
+        "playwright rendering",
+        "youtube shorts workflow",
+        "creative coding",
+        "deterministic animation",
+        "safe zone margins",
+        "indie creator tools"
+      ],
+      "categoryId": "28",
+      "privacyStatus": "private",
+      "publishAt": "2027-01-15T14:30:00Z",
+      "containsSyntheticMedia": false,
+      "defaultLanguage": "en",
+      "pinnedComment": "Which style pack should we render next: locked-3d, voxel, or Telugu 7-beat?",
+      "humanReviewed": true
+    }
+  ]
+}

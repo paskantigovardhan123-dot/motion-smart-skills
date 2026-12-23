@@ -1,0 +1,33 @@
+{
+  "name": "motion-smart-skills",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Original MIT-licensed Agent Skills suite for deterministic motion graphics, retention storytelling, audio mastering, and YouTube Shorts publishing.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "validate": "node scripts/validate-skills.mjs",
+    "sync:android": "node scripts/sync-android-assets.mjs",
+    "preflight": "node scripts/preflight.mjs",
+    "sheet": "node scripts/preview-sheet.mjs",
+    "render:mp4": "node scripts/render-html-mp4.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "^0.469.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5"
+  }
+}

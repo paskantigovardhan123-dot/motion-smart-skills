@@ -1,0 +1,6 @@
+{
+  "name": "Motion Smart Skills",
+  "description": "Multi-skill motion graphics repository conforming to the Agent Skills spec with an interactive Skill Studio preview, easing lab, and 9:16 safe-zone simulator.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,70 @@
+{
+  "total": 8,
+  "pass": true,
+  "results": [
+    {
+      "folder": "html-to-video-engine",
+      "name": "html-to-video-engine",
+      "pass": true,
+      "lines": 60,
+      "descLen": 185,
+      "errors": []
+    },
+    {
+      "folder": "kinetic-graphics-packs",
+      "name": "kinetic-graphics-packs",
+      "pass": true,
+      "lines": 51,
+      "descLen": 187,
+      "errors": []
+    },
+    {
+      "folder": "motion-design-brain",
+      "name": "motion-design-brain",
+      "pass": true,
+      "lines": 75,
+      "descLen": 184,
+      "errors": []
+    },
+    {
+      "folder": "motion-orchestrator",
+      "name": "motion-orchestrator",
+      "pass": true,
+      "lines": 63,
+      "descLen": 182,
+      "errors": []
+    },
+    {
+      "folder": "motion-qa-and-sound-master",
+      "name": "motion-qa-and-sound-master",
+      "pass": true,
+      "lines": 63,
+      "descLen": 186,
+      "errors": []
+    },
+    {
+      "folder": "reference-video-deconstructor",
+      "name": "reference-video-deconstructor",
+      "pass": true,
+      "lines": 50,
+      "descLen": 183,
+      "errors": []
+    },
+    {
+      "folder": "story-hook-and-retention",
+      "name": "story-hook-and-retention",
+      "pass": true,
+      "lines": 59,
+      "descLen": 188,
+      "errors": []
+    },
+    {
+      "folder": "youtube-auto-publisher",
+      "name": "youtube-auto-publisher",
+      "pass": true,
+      "lines": 50,
+      "descLen": 186,
+      "errors": []
+    }
+  ]
+}

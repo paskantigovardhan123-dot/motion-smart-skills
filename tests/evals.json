@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "1.0",
+  "purpose": "Trigger-accuracy evaluation set (3 positive + 3 negative prompts per skill = 48 total) covering English, Tanglish, and mixed queries.",
+  "skills": {
+    "motion-orchestrator": {
+      "positive": [
+        "Plan an end-to-end 60-second YouTube Short from hook concept through final MP4 and upload queue using approval gates.",
+        "Naa channel ki brand.json defaults set chesi Gate 1 nundi Gate 6 varaku full Shorts pipeline orchestrate chey.",
+        "Which minimum sub-skills and editing intensity level should I load for a high-retention explainer Reel?"
+      ],
+      "negative": [
+        "Write a SQL query to find duplicate orders in PostgreSQL.",
+        "Debug this cubic-bezier spring formula by itself without planning a full video.",
+        "Generate a JSON sidecar description for an already finished video file."
+      ]
+    },
+    "motion-design-brain": {
+      "positive": [
+        "Pick the right motion personality and 2nd-order spring easing curve for a crisp dev explainer card reveal.",
+        "Apply Disney's 12 principles, 60-30-10 color balance, and a motivating light source to my MOTION.md spec.",
+        "Ee hero popup ki elastic overshoot animation and cool violet contact shadow rules ivvu."
+      ],
+      "negative": [
+        "Upload my rendered MP4 file to YouTube Data API v3 with publishAt scheduling.",
+        "Check if Playwright and FFmpeg are installed on my Windows 11 machine.",
+        "Write 5 viral title options for a documentary about submarine cables."
+      ]
+    },
+    "kinetic-graphics-packs": {
+      "positive": [
+        "Give me the locked-3d palette, bean-head proportions, and world-native cutaway rules with zero floating overlays.",
+        "Build an editorial-reel-director 3-font pairing and telugu-tanglish-7beat color treatment for a 60s science explainer.",
+        "Design a low-poly-ps1 retro shot using 4x4 Bayer dithering and vertex wobble."
+      ],
+      "negative": [
+        "Normalize my voiceover WAV file to -14 LUFS integrated loudness.",
+        "Fix a syntax error inside scripts/validate-skills.mjs.",
+        "Set up OAuth refresh tokens in Google Cloud Console."
+      ]
+    },
+    "html-to-video-engine": {
+      "positive": [
+        "Create a deterministic HTML5 Canvas composition driven strictly by window.seekTo(t) and hidden HUD on ?render=1.",
+        "Add 9:16 Reels safe margins (14% top, 22% bottom, 8% sides) and a 2D Canvas WebGL fallback to starter-studio.html.",
+        "Naa GSAP animation ni HyperFrames compatible window.__timelines contract tho MP4 ga render chey."
+      ],
+      "negative": [
+        "Score these 5 Shorts hooks out of 100 points for curiosity loop and stakes.",
+        "Classify every shot of a reference video into a VIDEO.md breakdown.",
+        "Write 12 YouTube hashtags and a pinned comment prompt."
+      ]
+    },
+    "story-hook-and-retention": {
+      "positive": [
+        "Give me 5 scored hooks under 20 words with zero 'Did you know' fluff plus a 3-word thumbnail pairing.",
+        "Map this story onto the Type B Inside the System arc with fact-check honesty notes.",
+        "Ee topic ki Telugu-Tanglish 7-beat 60-second script raayi with Hook, Dark Science Zoom, and Loop Bridge."
+      ],
+      "negative": [
+        "Calculate the damped spring angular frequency omega for a 280 ms settle time.",
+        "Run FFmpeg silenceremove to trim leading dead air without clipping consonants.",
+        "Generate a 6x3 contact sheet PNG from an HTML file."
+      ]
+    },
+    "reference-video-deconstructor": {
+      "positive": [
+        "Dissect this reference Reel shot by shot into VIDEO.md with production type tags and cuts per 10 seconds.",
+        "Ee video pacing, BPM cut rate, and camera moves analyse chesi oka Gap List create chey without copying their story.",
+        "Classify which shots use 3d-render versus code-gsap or still-pan-zoom in this breakdown."
+      ],
+      "negative": [
+        "Write a brand-new original script from scratch with no reference video.",
+        "Export an SRT subtitle file from my live browser caption editor.",
+        "Validate whether all SKILL.md descriptions are under 190 characters."
+      ]
+    },
+    "motion-qa-and-sound-master": {
+      "positive": [
+        "Run a 6-property invariant audit and mutation check on my timeline seekTo(t) and caption overflow guards.",
+        "Master my separate voice, SFX, and music stems to -14 LUFS integrated with true peak under -1 dBTP.",
+        "Edge-tts audio lo first consonant clip avuthundi; energy-floor trimming and 6x3 contact-sheet QA checklist ivvu."
+      ],
+      "negative": [
+        "Suggest 3 voxel color palettes for a Minecraft-style tech explainer.",
+        "Draft a YouTube channel bio and pinned comment question.",
+        "Pick between Type A Ridiculed Genius and Type D Escalating Trickster story arcs."
+      ]
+    },
+    "youtube-auto-publisher": {
+      "positive": [
+        "Generate a valid metadata.json sidecar with 00:00 chapters, 10 hashtags, containsSyntheticMedia flag, and publishAt.",
+        "Explain how to switch Google OAuth consent screen to Production mode and manage the 10,000-unit daily upload quota.",
+        "Naa queue folder lo unna MP4 and thumbnail (<2MB) ni safely schedule upload cheyadaniki dry-run command ivvu."
+      ],
+      "negative": [
+        "Design a 3D exploded breakdown animation for a lithium-ion battery cell.",
+        "Measure the color contrast ratio of white text over a dark indigo card.",
+        "Deconstruct the cut rate and camera zoom timing of a viral competitor Short."
+      ]
+    }
+  }
+}

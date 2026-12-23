@@ -1,0 +1,23 @@
+{
+  "title": "Why Your Video Drops Frames (1 Clock Fix)",
+  "description": "Real-time timers drift and ruin audio sync on modest laptops. Here is how one deterministic window.seekTo(t) clock fixes 9:16 renders cleanly.\n\n00:00 Why timers drop frames\n00:06 The sync drift problem\n00:14 Inside window.seekTo(t)\n00:24 Clean ?render=1 Playwright capture\n00:32 Closed-form spring math\n00:40 -14 LUFS & faststart mux\n\nSources: W3C Canvas 2D Spec, ITU-R BS.1770-4 loudness standard.\n\nPinned comment: Which style pack should we render next — locked-3d, voxel, or Telugu 7-beat?\n\n#MotionGraphics #Shorts #CreativeCoding #WebAnimation #FFmpeg #Playwright #GSAP #DesignEngineering #VideoPipeline #AgentSkills",
+  "tags": [
+    "motion graphics",
+    "html to video",
+    "window seekTo",
+    "ffmpeg loudnorm",
+    "playwright rendering",
+    "youtube shorts workflow",
+    "creative coding",
+    "deterministic animation",
+    "safe zone margins",
+    "agent skills"
+  ],
+  "categoryId": "28",
+  "privacyStatus": "private",
+  "publishAt": "2027-01-15T14:30:00Z",
+  "containsSyntheticMedia": false,
+  "defaultLanguage": "en",
+  "pinnedComment": "Which style pack should we render next — locked-3d, voxel, or Telugu 7-beat?",
+  "humanReviewed": true
+}
